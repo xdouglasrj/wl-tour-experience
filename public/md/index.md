@@ -6,7 +6,7 @@ por Wallace Oliveira, nascido e criado na Rocinha.
 - Site: https://www.wlfavelatour.com.br/
 - WhatsApp: +55 21 99555-0707 — https://wa.me/5521995550707
 - E-mail: Wallacetoretto37@gmail.com
-- Instagram: https://www.instagram.com/wl.rocinha95
+- Instagram: https://www.instagram.com/wlfavelatour
 - TikTok: https://www.tiktok.com/@wl.rocinhaa
 
 ## Tour na Favela

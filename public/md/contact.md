@@ -10,7 +10,7 @@ intermediário: quem responde é quem conduz o tour.
 | --- | --- | --- |
 | WhatsApp | +55 21 99555-0707 — https://wa.me/5521995550707 | Canal principal de reserva; recebe mensagens e ligações |
 | E-mail | Wallacetoretto37@gmail.com | Também usado para pedidos de privacidade |
-| Instagram | https://www.instagram.com/wl.rocinha95 | Perfil oficial |
+| Instagram | https://www.instagram.com/wlfavelatour | Perfil oficial |
 | TikTok | https://www.tiktok.com/@wl.rocinhaa | Perfil oficial |
 | Site | https://www.wlfavelatour.com.br/ | Domínio oficial |
 

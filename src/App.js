@@ -47,7 +47,7 @@ const mediaFiles = {
 
 const C = {
   whatsapp: "https://wa.me/5521995550707",
-  instagram: "https://www.instagram.com/wl.rocinha95/",
+  instagram: "https://www.instagram.com/wlfavelatour/",
   phone: "tel:+5521995550707",
 };
 const revealDelays = ["60ms", "80ms", "90ms", "120ms", "180ms", "270ms"];
@@ -1249,7 +1249,7 @@ function App() {
           <div className="instagram-visual">
             <div className="qr-frame">
               <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=080907&bgcolor=E8A521&data=https%3A%2F%2Fwww.instagram.com%2Fwl.rocinha95%2F"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=080907&bgcolor=E8A521&data=https%3A%2F%2Fwww.instagram.com%2Fwlfavelatour%2F"
                 alt="QR Code para seguir a WL Tour no Instagram"
                 loading="lazy"
               />
@@ -1269,7 +1269,7 @@ function App() {
               data-testid="instagram-handle-link"
               onClick={() => track("instagram_click", "instagram-section")}
             >
-              <Instagram size={18} /> @wl.rocinha95 <ArrowUpRight size={18} />
+              <Instagram size={18} /> @wlfavelatour <ArrowUpRight size={18} />
             </a>
             <p className="micro qr-text">{l.scan}</p>
           </div>
@@ -1344,7 +1344,7 @@ function App() {
             data-testid="footer-instagram-link"
             onClick={() => track("instagram_click", "footer")}
           >
-            @wl.rocinha95
+            @wlfavelatour
           </a>
           <a
             href={whatsappLink}
