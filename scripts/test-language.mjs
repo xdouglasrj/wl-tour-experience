@@ -102,8 +102,10 @@ verificarIdioma({ idioma: "ES-MX" }, "es", "Aparelho em ES-MX maiúsculo deve ab
 verificarIdioma({ idioma: "es" }, "es", "Aparelho em es sem região deve abrir em espanhol");
 verificarIdioma({ idioma: "fr-FR" }, "en", "Aparelho em fr-FR deve abrir em inglês");
 verificarIdioma({ idioma: "de" }, "en", "Aparelho em de deve abrir em inglês");
-verificarIdioma(
-  { idioma: undefined },
+prepararNavegador();
+globalThis.navigator.language = undefined;
+verificar(
+  detectLanguage(),
   "en",
   "navigator.language indefinido deve abrir em inglês"
 );
