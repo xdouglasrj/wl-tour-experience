@@ -8,6 +8,7 @@ import {
   X,
 } from "lucide-react";
 import "./App.css";
+import { detectLanguage, saveLanguage } from "./language";
 
 const mediaFiles = {
   christ: "/img/2.jpeg",
@@ -824,6 +825,13 @@ function App() {
     setActiveMedia(null);
     requestAnimationFrame(() => mediaTriggerRef.current?.focus());
   };
+  const chooseLanguage = (language) => {
+    setLanguage(language);
+    saveLanguage(language);
+  };
+  useEffect(() => {
+    setLanguage(detectLanguage());
+  }, []);
   useEffect(() => {
     document.documentElement.lang = language === "pt" ? "pt-BR" : language;
     document.title =
@@ -887,7 +895,7 @@ function App() {
               <button
                 key={l}
                 className={language === l ? "active" : ""}
-                onClick={() => setLanguage(l)}
+                onClick={() => chooseLanguage(l)}
                 data-testid={`language-${l}`}
               >
                 {l.toUpperCase()}
