@@ -46,8 +46,7 @@ const mediaFiles = {
 };
 
 const C = {
-  whatsapp:
-    "https://wa.me/5521995550707?text=Ol%C3%A1!%20Quero%20conhecer%20a%20WL%20Tour%20Experience%20e%20saber%20mais%20sobre%20os%20passeios.",
+  whatsapp: "https://wa.me/5521995550707",
   instagram: "https://www.instagram.com/wl.rocinha95/",
   phone: "tel:+5521995550707",
 };
@@ -346,6 +345,7 @@ const localized = {
       "Passeios sujeitos a disponibilidade, condições climáticas, operacionais e regras aplicáveis.",
     footerCredit: "Desenvolvido e administrado por xDouglas",
     aria: "Fale com a WL Tour pelo WhatsApp",
+    whatsappMessage: "Olá! Quero conhecer a WL Tour Experience e saber mais sobre os passeios.",
     ariaInstagram: "Siga a WL Tour no Instagram",
     scan: "APONTE A CÂMERA PARA ABRIR O INSTAGRAM",
     labels: {
@@ -433,6 +433,7 @@ const localized = {
       "Tours subject to availability, weather, operational conditions and applicable rules.",
     footerCredit: "Desenvolvido e administrado por xDouglas",
     aria: "Talk to WL Tour on WhatsApp",
+    whatsappMessage: "Hi! I would like to get to know WL Tour Experience and learn more about the tours.",
     ariaInstagram: "Follow WL Tour on Instagram",
     scan: "SCAN THE QR CODE TO OPEN INSTAGRAM",
     labels: {
@@ -531,6 +532,7 @@ const localized = {
       "Paseos sujetos a disponibilidad, condiciones climáticas, operativas y reglas aplicables.",
     footerCredit: "Desenvolvido e administrado por xDouglas",
     aria: "Habla con WL Tour por WhatsApp",
+    whatsappMessage: "¡Hola! Quiero conocer WL Tour Experience y saber más sobre los paseos.",
     ariaInstagram: "Sigue a WL Tour en Instagram",
     scan: "ESCANEA EL CÓDIGO QR PARA ABRIR INSTAGRAM",
     labels: {
@@ -812,6 +814,7 @@ function App() {
   const mediaTriggerRef = useRef(null);
   const t = copy[language];
   const l = localized[language];
+  const whatsappLink = `${C.whatsapp}?text=${encodeURIComponent(l.whatsappMessage)}`;
   const routeLabels =
     language === "en" ? routeEn : language === "es" ? routeEs : route;
   const whatsapp = (label) => {
@@ -881,7 +884,7 @@ function App() {
             </a>
           ))}
           <LinkCTA
-            href={C.whatsapp}
+            href={whatsappLink}
             type="small"
             testid="header-reserve-button"
             onClick={() => whatsapp("header")}
@@ -936,7 +939,7 @@ function App() {
               <p className="hero-copy reveal delay-2">{t.heroBody}</p>
               <div className="hero-actions reveal delay-3">
                 <LinkCTA
-                  href={C.whatsapp}
+                  href={whatsappLink}
                   testid="hero-whatsapp-button"
                   onClick={() => whatsapp("hero")}
                 >
@@ -1299,7 +1302,7 @@ function App() {
           <p className="lead-copy">{t.finalBody}</p>
           <div className="hero-actions">
             <LinkCTA
-              href={C.whatsapp}
+              href={whatsappLink}
               testid="final-whatsapp-button"
               onClick={() => whatsapp("final")}
             >
@@ -1342,7 +1345,7 @@ function App() {
             @wl.rocinha95
           </a>
           <a
-            href={C.whatsapp}
+            href={whatsappLink}
             data-testid="footer-whatsapp-link"
             onClick={() => whatsapp("footer")}
           >
@@ -1384,7 +1387,7 @@ function App() {
         </a>
         <a
           className="social-float-button social-float-whatsapp"
-          href={C.whatsapp}
+          href={whatsappLink}
           target="_blank"
           rel="noreferrer"
           aria-label={l.aria}
