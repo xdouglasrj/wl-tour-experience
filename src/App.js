@@ -1221,6 +1221,7 @@ function App() {
                     <img
                       src={testimonial.src}
                       alt={`Print de depoimento de cliente da WL Tour${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`}
+                      loading="lazy"
                     />
                   </button>
                   {testimonial.instagram && (
@@ -1250,6 +1251,7 @@ function App() {
               <img
                 src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=080907&bgcolor=E8A521&data=https%3A%2F%2Fwww.instagram.com%2Fwl.rocinha95%2F"
                 alt="QR Code para seguir a WL Tour no Instagram"
+                loading="lazy"
               />
               <span>SCAN / FOLLOW</span>
             </div>
