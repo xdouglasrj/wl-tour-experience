@@ -799,6 +799,17 @@ function MediaPopup({ media, onClose, labels }) {
     return () => window.clearTimeout(photoTimer);
   }, [autoGallery, currentIsVideo, galleryIndex, isGallery, lastGalleryIndex]);
 
+  useEffect(() => {
+    if (!media) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" && !document.fullscreenElement) {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [media, onClose]);
+
   if (!media) return null;
 
   const useGalleryArrow = (direction) => {
@@ -828,6 +839,7 @@ function MediaPopup({ media, onClose, labels }) {
       aria-modal="true"
       aria-label={`${labels.view} ${media.title}`}
       data-testid="media-popup"
+      onPointerMove={showCloseTemporarily}
     >
       <div
         className="media-popup-frame"
