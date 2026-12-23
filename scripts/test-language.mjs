@@ -286,6 +286,100 @@ verificar(
   "Troca salva deve vencer link lang=es mesmo com armazenamento bloqueado"
 );
 
+verificarIdioma(
+  { endereco: `${enderecoPadrao}en`, idioma: "pt-BR" },
+  "en",
+  "O endereço /en deve vencer aparelho pt-BR"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}es`, idioma: "en-US" },
+  "es",
+  "O endereço /es deve vencer aparelho en-US"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}en/`, idioma: "pt-BR" },
+  "en",
+  "O endereço /en/ com barra no fim deve valer"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}es`, idioma: "en-US", guardado: "pt" },
+  "es",
+  "O endereço /es deve vencer escolha guardada pt"
+);
+
+const armazenamentoDoEndereco = prepararNavegador({
+  endereco: `${enderecoPadrao}es`,
+  idioma: "en-US",
+});
+verificar(detectLanguage(), "es", "O endereço /es deve abrir em espanhol");
+prepararNavegador({ idioma: "en-US", armazenamento: armazenamentoDoEndereco });
+verificar(
+  detectLanguage(),
+  "es",
+  "Escolha gravada pelo endereço /es deve valer sem o caminho"
+);
+
+verificarIdioma(
+  { endereco: `${enderecoPadrao}en`, idioma: "pt-BR", identificacao: googlebot },
+  "en",
+  "O endereço /en deve abrir em inglês para o Googlebot"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}en?lang=es`, idioma: "pt-BR" },
+  "es",
+  "Link lang=es deve vencer o endereço /en"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}english`, idioma: "pt-BR" },
+  "pt",
+  "O endereço /english não deve valer como idioma"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}estado`, idioma: "en-US" },
+  "en",
+  "O endereço /estado não deve valer como espanhol"
+);
+
+prepararNavegador({
+  endereco: `${enderecoPadrao}en?utm_source=meta#faq`,
+  idioma: "en-US",
+});
+saveLanguage("pt");
+verificar(
+  globalThis.location.href,
+  "https://www.wlfavelatour.com.br/?utm_source=meta&lang=pt#faq",
+  "saveLanguage para pt deve usar / com lang=pt e manter os outros parâmetros e o trecho após #"
+);
+
+prepararNavegador({
+  endereco: `${enderecoPadrao}en?utm_source=meta#faq`,
+  idioma: "en-US",
+  bloqueado: true,
+});
+saveLanguage("pt");
+const enderecoAposTrocaParaPt = globalThis.location.href;
+prepararNavegador({
+  endereco: enderecoAposTrocaParaPt,
+  idioma: "en-US",
+  bloqueado: true,
+});
+verificar(
+  detectLanguage(),
+  "pt",
+  "Troca para pt com armazenamento bloqueado deve continuar em português ao recarregar em aparelho en-US"
+);
+
+prepararNavegador({
+  endereco: `${enderecoPadrao}en`,
+  idioma: "en-US",
+});
+saveLanguage("es");
+verificar(
+  globalThis.location.href,
+  "https://www.wlfavelatour.com.br/es",
+  "Trocar de /en para es deve usar o endereço /es"
+);
+
 prepararNavegador({
   endereco: `${enderecoPadrao}?utm_source=meta&lang=es&gclid=abc123#route`,
   idioma: "pt-BR",
@@ -293,8 +387,8 @@ prepararNavegador({
 saveLanguage("en");
 verificar(
   globalThis.location.href,
-  "https://www.wlfavelatour.com.br/?utm_source=meta&lang=en&gclid=abc123#route",
-  "saveLanguage deve trocar lang e manter os outros parâmetros e o trecho após #"
+  "https://www.wlfavelatour.com.br/en?utm_source=meta&gclid=abc123#route",
+  "saveLanguage deve usar /en, remover lang e manter os outros parâmetros e o trecho após #"
 );
 
 prepararNavegador({
@@ -304,8 +398,8 @@ prepararNavegador({
 saveLanguage("en");
 verificar(
   globalThis.location.href,
-  "https://www.wlfavelatour.com.br/?utm_source=meta",
-  "saveLanguage não deve alterar o endereço sem parâmetro lang"
+  "https://www.wlfavelatour.com.br/en?utm_source=meta",
+  "saveLanguage deve usar /en e manter os outros parâmetros"
 );
 
 console.log(`OK: ${verificacoes} verificações`);

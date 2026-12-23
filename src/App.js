@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 import { detectLanguage, saveLanguage } from "./language";
+import { pages } from "./seo";
 
 const mediaFiles = {
   christ: "/img/2.jpeg",
@@ -203,7 +204,7 @@ const copy = {
     testimonials: "Stories from people who took the tour.",
     follow: "Follow WL Tour",
     followBody:
-      "Want to see more experiences, behind the scenes and tour records?",
+      "Want to see more experiences, behind-the-scenes moments and photos from our tours?",
     final: "Ready to live\nthis experience?",
     finalBody: "Contact WL Tour to check dates and availability.",
   },
@@ -236,7 +237,7 @@ const copy = {
     testimonials: "Historias de quienes hicieron el recorrido.",
     follow: "Sigue a WL Tour",
     followBody:
-      "¿Quieres ver más experiencias, bastidores y registros de nuestros paseos?",
+      "¿Quieres ver más experiencias, momentos detrás de escena y fotos de nuestros paseos?",
     final: "¿Listo para vivir\nesta experiencia?",
     finalBody: "Habla con WL Tour para consultar fechas y disponibilidad.",
   },
@@ -258,7 +259,7 @@ const routeEn = [
   "Panoramic view",
   "Capoeira",
   "Rooftop view",
-  "Aerial record",
+  "Aerial footage",
   "Street art",
   "Football",
   "Curva do S",
@@ -289,13 +290,6 @@ const routeBody = [
   "Uma das ruas mais movimentadas e ligadas à vida cultural e aos eventos locais.",
   "Ao final, conheça outras experiências disponíveis pela WL Tour.",
 ];
-const experiences = [
-  "Trilha ao amanhecer",
-  "Baile funk",
-  "Jet ski",
-  "Helicóptero",
-  "Lancha",
-];
 const benefits = [
   ["Pilotos experientes", "Experiência acompanhada por quem conhece a região."],
   [
@@ -312,13 +306,10 @@ const benefits = [
   ],
 ];
 const gallery = [
-  [
-    "/img/13.jpeg",
-    "Passeio turístico na Rocinha com vista para a comunidade e montanhas",
-  ],
-  ["/img/11.jpeg", "Graffiti colorido nas vielas da Rocinha"],
-  ["/img/3.jpeg", "Trilha guiada pela Rocinha com grupo de turistas"],
-  ["/img/9.jpeg", "Vista do Rio de Janeiro a partir de um mirante na Rocinha"],
+  "/img/13.jpeg",
+  "/img/11.jpeg",
+  "/img/3.jpeg",
+  "/img/9.jpeg",
 ];
 const localized = {
   pt: {
@@ -348,6 +339,31 @@ const localized = {
     whatsappMessage: "Olá! Quero conhecer a WL Tour Experience e saber mais sobre os passeios.",
     ariaInstagram: "Siga a WL Tour no Instagram",
     scan: "APONTE A CÂMERA PARA ABRIR O INSTAGRAM",
+    menuLabel: "Abrir menu",
+    openMediaLabel: "Abrir mídia",
+    openGalleryLabel: "Abrir galeria",
+    mediaPopup: {
+      view: "Visualização de",
+      close: "Fechar mídia",
+      previous: "Mídia anterior",
+      next: "Próxima mídia",
+    },
+    christAlt: "Cristo Redentor visto entre as montanhas do Rio de Janeiro",
+    qrAlt: "QR Code para seguir a WL Tour no Instagram",
+    testimonialAlt: "Print de depoimento de cliente da WL Tour",
+    experiences: [
+      "Trilha ao amanhecer",
+      "Baile funk",
+      "Jet ski",
+      "Helicóptero",
+      "Lancha",
+    ],
+    gallery: [
+      "Passeio turístico na Rocinha com vista para a comunidade e montanhas",
+      "Graffiti colorido nas vielas da Rocinha",
+      "Trilha guiada pela Rocinha com grupo de turistas",
+      "Vista do Rio de Janeiro a partir de um mirante na Rocinha",
+    ],
     labels: {
       experience: "EXPERIÊNCIA",
       gallery: "GALERIA",
@@ -439,6 +455,31 @@ const localized = {
     whatsappMessage: "Hi! I would like to get to know WL Tour Experience and learn more about the tours.",
     ariaInstagram: "Follow WL Tour on Instagram",
     scan: "SCAN THE QR CODE TO OPEN INSTAGRAM",
+    menuLabel: "Open menu",
+    openMediaLabel: "Open media",
+    openGalleryLabel: "Open gallery",
+    mediaPopup: {
+      view: "Viewing",
+      close: "Close media",
+      previous: "Previous media",
+      next: "Next media",
+    },
+    christAlt: "Christ the Redeemer seen between the mountains of Rio de Janeiro",
+    qrAlt: "QR code to follow WL Tour on Instagram",
+    testimonialAlt: "Screenshot of a WL Tour customer testimonial",
+    experiences: [
+      "Sunrise hike",
+      "Baile funk",
+      "Jet ski",
+      "Helicopter",
+      "Speedboat",
+    ],
+    gallery: [
+      "Guided tour of Rocinha with a view of the community and the mountains",
+      "Colorful graffiti in the alleys of Rocinha",
+      "Guided walk through Rocinha with a group of tourists",
+      "View of Rio de Janeiro from a lookout in Rocinha",
+    ],
     labels: {
       experience: "EXPERIENCE",
       gallery: "GALLERY",
@@ -460,9 +501,9 @@ const localized = {
         "Local experience",
         "Stories, culture and places through a local perspective.",
       ],
-      ["Professional records", "Turn travel moments into memories to keep."],
+      ["Professional photos and videos", "Turn travel moments into memories to keep."],
       [
-        "Video / aerial record",
+        "Video / aerial footage",
         "When possible, record the experience from above.",
       ],
     ],
@@ -541,6 +582,31 @@ const localized = {
     whatsappMessage: "¡Hola! Quiero conocer WL Tour Experience y saber más sobre los paseos.",
     ariaInstagram: "Sigue a WL Tour en Instagram",
     scan: "ESCANEA EL CÓDIGO QR PARA ABRIR INSTAGRAM",
+    menuLabel: "Abrir menú",
+    openMediaLabel: "Abrir contenido",
+    openGalleryLabel: "Abrir galería",
+    mediaPopup: {
+      view: "Vista de",
+      close: "Cerrar contenido",
+      previous: "Contenido anterior",
+      next: "Contenido siguiente",
+    },
+    christAlt: "Cristo Redentor visto entre las montañas de Río de Janeiro",
+    qrAlt: "Código QR para seguir a WL Tour en Instagram",
+    testimonialAlt: "Captura de un testimonio de cliente de WL Tour",
+    experiences: [
+      "Caminata al amanecer",
+      "Baile funk",
+      "Jet ski",
+      "Helicóptero",
+      "Lancha",
+    ],
+    gallery: [
+      "Paseo guiado por la Rocinha con vista a la comunidad y las montañas",
+      "Graffiti colorido en los callejones de la Rocinha",
+      "Caminata guiada por la Rocinha con un grupo de turistas",
+      "Vista de Río de Janeiro desde un mirador en la Rocinha",
+    ],
     labels: {
       experience: "EXPERIENCIA",
       gallery: "GALERÍA",
@@ -563,11 +629,11 @@ const localized = {
         "Historias, cultura y lugares desde una perspectiva local.",
       ],
       [
-        "Registros profesionales",
+        "Fotos y videos profesionales",
         "Convierte momentos del viaje en recuerdos para guardar.",
       ],
       [
-        "Vídeo / registro aéreo",
+        "Video / registro aéreo",
         "Cuando sea posible, registra la experiencia desde el aire.",
       ],
     ],
@@ -623,6 +689,12 @@ const localized = {
     ],
   },
 };
+export const routeByLanguage = { pt: route, en: routeEn, es: routeEs };
+export const faqByLanguage = {
+  pt: localized.pt.faq,
+  en: localized.en.faq,
+  es: localized.es.faq,
+};
 function track(event, label) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, event_category: "engagement", event_label: label });
@@ -656,7 +728,7 @@ function LinkCTA({ children, href, type = "primary", testid, onClick }) {
   );
 }
 
-function MediaPopup({ media, onClose }) {
+function MediaPopup({ media, onClose, labels }) {
   const [closeVisible, setCloseVisible] = useState(true);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [autoGallery, setAutoGallery] = useState(true);
@@ -748,7 +820,7 @@ function MediaPopup({ media, onClose }) {
       className="media-popup"
       role="dialog"
       aria-modal="true"
-      aria-label={`Visualização de ${media.title}`}
+      aria-label={`${labels.view} ${media.title}`}
       data-testid="media-popup"
     >
       <div
@@ -758,7 +830,7 @@ function MediaPopup({ media, onClose }) {
         <button
           className={`media-popup-close ${!currentIsVideo || closeVisible ? "is-visible" : ""}`}
           type="button"
-          aria-label="Fechar mídia"
+          aria-label={labels.close}
           onClick={onClose}
           tabIndex={!currentIsVideo || closeVisible ? 0 : -1}
           data-testid="media-popup-close"
@@ -789,7 +861,7 @@ function MediaPopup({ media, onClose }) {
             <button
               className="media-gallery-arrow media-gallery-previous"
               type="button"
-              aria-label="Mídia anterior"
+              aria-label={labels.previous}
               disabled={galleryIndex === 0}
               onClick={() => useGalleryArrow(-1)}
               data-testid="media-gallery-previous"
@@ -799,7 +871,7 @@ function MediaPopup({ media, onClose }) {
             <button
               className="media-gallery-arrow media-gallery-next"
               type="button"
-              aria-label="Próxima mídia"
+              aria-label={labels.next}
               disabled={galleryIndex === lastGalleryIndex}
               onClick={() => useGalleryArrow(1)}
               data-testid="media-gallery-next"
@@ -813,8 +885,8 @@ function MediaPopup({ media, onClose }) {
   );
 }
 
-function App() {
-  const [language, setLanguage] = useState("pt");
+function App({ initialLanguage = "pt" }) {
+  const [language, setLanguage] = useState(initialLanguage);
   const [menu, setMenu] = useState(false);
   const [activeMedia, setActiveMedia] = useState(null);
   const mediaTriggerRef = useRef(null);
@@ -838,17 +910,19 @@ function App() {
     setLanguage(language);
     saveLanguage(language);
   };
+  const handleLanguageClick = (event, nextLanguage) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    chooseLanguage(nextLanguage);
+  };
   useEffect(() => {
     setLanguage(detectLanguage());
   }, []);
   useEffect(() => {
-    document.documentElement.lang = language === "pt" ? "pt-BR" : language;
-    document.title =
-      language === "pt"
-        ? "WL Tour Experience | Passeio na Rocinha e Experiências no Rio de Janeiro"
-        : language === "en"
-          ? "WL Tour Experience | Rocinha Tours & Rio Experiences"
-          : "WL Tour Experience | Paseos en Rocinha y experiencias en Río";
+    document.documentElement.lang = pages[language].htmlLang;
+    document.title = pages[language].title;
   }, [language]);
   useEffect(() => {
     const blocks = document.querySelectorAll(".reveal");
@@ -900,21 +974,24 @@ function App() {
         </nav>
         <div className="header-actions">
           <div className="languages" data-testid="language-switcher">
-            {["pt", "en", "es"].map((l) => (
-              <button
-                key={l}
-                className={language === l ? "active" : ""}
-                onClick={() => chooseLanguage(l)}
-                data-testid={`language-${l}`}
+            {["pt", "en", "es"].map((option) => (
+              <a
+                key={option}
+                className={language === option ? "active" : ""}
+                href={option === "pt" ? "/?lang=pt" : pages[option].path}
+                hrefLang={pages[option].htmlLang}
+                aria-current={language === option ? "true" : undefined}
+                onClick={(event) => handleLanguageClick(event, option)}
+                data-testid={`language-${option}`}
               >
-                {l.toUpperCase()}
-              </button>
+                {option.toUpperCase()}
+              </a>
             ))}
           </div>
           <button
             className="menu-button"
             onClick={() => setMenu(!menu)}
-            aria-label="Abrir menu"
+            aria-label={l.menuLabel}
             data-testid="mobile-menu-button"
           >
             {menu ? <X /> : <Menu />}
@@ -1011,7 +1088,7 @@ function App() {
                     onClick={(event) =>
                       openMedia(benefitMedia[i], title, event.currentTarget)
                     }
-                    aria-label={`Abrir mídia: ${title}`}
+                    aria-label={`${l.openMediaLabel}: ${title}`}
                     data-testid={`benefit-media-${String(i + 1).padStart(2, "0")}`}
                   >
                     <h3>{title}</h3>
@@ -1041,7 +1118,7 @@ function App() {
           <div className="story-image reveal">
             <img
               src={images.christ}
-              alt="Cristo Redentor visto entre as montanhas do Rio de Janeiro"
+              alt={l.christAlt}
               loading="lazy"
             />
           </div>
@@ -1091,7 +1168,7 @@ function App() {
                       onClick={(event) =>
                         openMedia(routeMedia[i], name, event.currentTarget)
                       }
-                      aria-label={`Abrir mídia: ${name}`}
+                      aria-label={`${l.openMediaLabel}: ${name}`}
                       data-testid={`route-media-${i + 1}`}
                     >
                       <h3>{name}</h3>
@@ -1141,13 +1218,13 @@ function App() {
             </div>
           </div>
           <div className="gallery-grid">
-            {gallery.map(([src, alt], i) => (
+            {gallery.map((src, i) => (
               <figure
                 key={src}
                 className={`gallery-item gallery-${i + 1} reveal`}
                 style={{ transitionDelay: revealDelays[i] }}
               >
-                <img src={src} alt={alt} loading="lazy" />
+                <img src={src} alt={l.gallery[i]} loading="lazy" />
               </figure>
             ))}
           </div>
@@ -1180,7 +1257,7 @@ function App() {
             </h2>
           </div>
           <div className="experience-list">
-            {experiences.map((item, i) => (
+            {l.experiences.map((item, i) => (
               <div
                 key={item}
                 className="experience-row reveal"
@@ -1193,7 +1270,7 @@ function App() {
                     onClick={(event) =>
                       openMedia(trailGallery, item, event.currentTarget)
                     }
-                    aria-label={`Abrir galeria: ${item}`}
+                    aria-label={`${l.openGalleryLabel}: ${item}`}
                     data-testid="trail-gallery-trigger"
                   >
                     <h3>{item}</h3>
@@ -1219,14 +1296,14 @@ function App() {
                     onClick={(event) =>
                       openMedia(
                         { type: "image", src: testimonial.src },
-                        `Print de depoimento de cliente da WL Tour${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`,
+                        `${l.testimonialAlt}${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`,
                         event.currentTarget,
                       )
                     }
                   >
                     <img
                       src={testimonial.src}
-                      alt={`Print de depoimento de cliente da WL Tour${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`}
+                      alt={`${l.testimonialAlt}${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`}
                       loading="lazy"
                     />
                   </button>
@@ -1256,7 +1333,7 @@ function App() {
             <div className="qr-frame">
               <img
                 src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=080907&bgcolor=E8A521&data=https%3A%2F%2Fwww.instagram.com%2Fwlfavelatour%2F"
-                alt="QR Code para seguir a WL Tour no Instagram"
+                alt={l.qrAlt}
                 loading="lazy"
               />
               <span>SCAN / FOLLOW</span>
@@ -1327,7 +1404,7 @@ function App() {
           </div>
         </section>
       </main>
-      <MediaPopup media={activeMedia} onClose={closeMedia} />
+      <MediaPopup media={activeMedia} onClose={closeMedia} labels={l.mediaPopup} />
       <footer className="footer">
         <a className="brand" href="#top" data-testid="footer-brand">
           <span className="brand-mark">WL</span>

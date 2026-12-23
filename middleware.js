@@ -7,6 +7,8 @@ export default async function middleware(request) {
       // Mapeamento de rotas para arquivos markdown
       const pathMap = {
         "/": "/md/index.md",
+        "/en": "/md/en.md",
+        "/es": "/md/es.md",
         "/about": "/md/about.md",
         "/contact": "/md/contact.md",
         "/privacy": "/md/privacy.md",

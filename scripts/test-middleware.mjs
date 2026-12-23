@@ -66,6 +66,22 @@ try {
     "A rota /sobre deve usar public/md/about.md"
   );
 
+  const paginaEmIngles = await requisitar("/en", "text/markdown");
+  verificar(paginaEmIngles.status, 200, "A rota /en deve responder com status 200");
+  verificar(
+    await paginaEmIngles.text(),
+    await lerMarkdown("en.md"),
+    "A rota /en deve usar public/md/en.md"
+  );
+
+  const paginaEmEspanhol = await requisitar("/es", "text/markdown");
+  verificar(paginaEmEspanhol.status, 200, "A rota /es deve responder com status 200");
+  verificar(
+    await paginaEmEspanhol.text(),
+    await lerMarkdown("es.md"),
+    "A rota /es deve usar public/md/es.md"
+  );
+
   const paginaInexistente = await requisitar("/nao-existe-123", "text/markdown");
   verificar(paginaInexistente.status, 404, "A rota inexistente deve responder com status 404");
   verificar(

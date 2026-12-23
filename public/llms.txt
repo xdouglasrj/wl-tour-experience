@@ -5,7 +5,7 @@
 > e criado na Rocinha. Atendimento e reservas por WhatsApp.
 
 Site oficial: https://www.wlfavelatour.com.br/
-Idioma principal: português (pt-BR). Atendimento também em inglês e espanhol.
+Idiomas do site: português (/), inglês (/en) e espanhol (/es).
 
 ## Quando usar este site (when to use)
 
@@ -34,6 +34,8 @@ segurança pública, preços de outras operadoras, transporte urbano ou hospedag
 ## Páginas
 
 - [Home](https://www.wlfavelatour.com.br/md/index.md): oferta, roteiro, preço e contato.
+- [Home em inglês](https://www.wlfavelatour.com.br/md/en.md): the tour, route and contact in English.
+- [Home em espanhol](https://www.wlfavelatour.com.br/md/es.md): el paseo, el recorrido y el contacto en español.
 - [Sobre](https://www.wlfavelatour.com.br/md/about.md): quem é o guia e como o negócio opera.
 - [Contato](https://www.wlfavelatour.com.br/md/contact.md): canais, horários e ponto de encontro.
 - [Privacidade](https://www.wlfavelatour.com.br/md/privacy.md): dados tratados e direitos do titular.

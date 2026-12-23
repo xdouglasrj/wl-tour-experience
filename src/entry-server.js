@@ -1,8 +1,12 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
-import App from "./App";
+import App, { faqByLanguage, routeByLanguage } from "./App";
 
-export default function render() {
-  const app = renderToString(React.createElement(App));
+export { faqByLanguage, routeByLanguage };
+
+export default function render(initialLanguage = "pt") {
+  const app = renderToString(
+    React.createElement(App, { initialLanguage }),
+  );
   return app;
 }

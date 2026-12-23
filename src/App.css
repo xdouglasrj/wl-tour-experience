@@ -103,13 +103,16 @@ button {
   display: flex;
   gap: 6px;
 }
-.languages button {
+.languages a {
   border: 0;
   background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 10px;
   padding: 5px;
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
 }
 .languages .active {
   color: var(--yellow);

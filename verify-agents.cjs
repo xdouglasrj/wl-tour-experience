@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 function checkFileExists(filePath) {
   if (!fs.existsSync(filePath)) {
@@ -25,6 +26,29 @@ function countVisibleText(html) {
   return text.length;
 }
 
+function collectAltAndAriaLabels(html) {
+  const labels = [];
+  const pattern = /\s(?:alt|aria-label)=["']([^"']*)["']/gi;
+  let match = pattern.exec(html);
+  while (match) {
+    labels.push(match[1]);
+    match = pattern.exec(html);
+  }
+  return labels;
+}
+
+function checkNoPortugueseLabels(html, phrases, fileName) {
+  const labels = collectAltAndAriaLabels(html);
+  for (const label of labels) {
+    for (const phrase of phrases) {
+      if (label.includes(phrase)) {
+        throw new Error(`${fileName} não deve conter "${phrase}" em alt ou aria-label (encontrado em: ${label})`);
+      }
+    }
+  }
+  return true;
+}
+
 function checkMetaDescription(html) {
   const match = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
   if (!match) {
@@ -45,6 +69,47 @@ function checkCanonical(html) {
   const match = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i);
   if (!match) {
     throw new Error('Link canonical não encontrado');
+  }
+  return match[1];
+}
+
+function checkHtmlLang(html) {
+  const match = html.match(/<html[^>]*\slang=["']([^"']*)["']/i);
+  if (!match) {
+    throw new Error("Atributo lang do html não encontrado");
+  }
+  return match[1];
+}
+
+function checkAlternateHreflangs(html, expected) {
+  const found = {};
+  const tags = html.match(/<link\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    if (!/rel=["']alternate["']/i.test(tag)) {
+      continue;
+    }
+    const hreflang = tag.match(/hreflang=["']([^"']+)["']/i);
+    const href = tag.match(/href=["']([^"']+)["']/i);
+    if (hreflang && href) {
+      found[hreflang[1]] = href[1];
+    }
+  }
+  const expectedKeys = Object.keys(expected);
+  for (const key of expectedKeys) {
+    if (found[key] !== expected[key]) {
+      throw new Error(`hreflang ${key} deve apontar para ${expected[key]} (atual: ${found[key]})`);
+    }
+  }
+  if (Object.keys(found).length !== expectedKeys.length) {
+    throw new Error(`Devem existir exatamente ${expectedKeys.length} links hreflang alternate`);
+  }
+  return true;
+}
+
+function checkOgUrl(html) {
+  const match = html.match(/<meta\s+property=["']og:url["']\s+content=["']([^"']*)["']/i);
+  if (!match) {
+    throw new Error('Meta og:url não encontrada');
   }
   return match[1];
 }
@@ -240,6 +305,8 @@ function checkSitemapXml() {
   
   const urls = [
     'https://www.wlfavelatour.com.br/',
+    'https://www.wlfavelatour.com.br/en',
+    'https://www.wlfavelatour.com.br/es',
     'https://www.wlfavelatour.com.br/about',
     'https://www.wlfavelatour.com.br/contact',
     'https://www.wlfavelatour.com.br/privacy'
@@ -275,10 +342,10 @@ function findGraphNode(jsonLd, id) {
   return jsonLd['@graph'].find(n => n['@id'] === id);
 }
 
-function checkFaqPage(jsonLd) {
-  const faq = findGraphNode(jsonLd, 'https://www.wlfavelatour.com.br/#perguntas');
+function checkFaqPage(jsonLd, faqId) {
+  const faq = findGraphNode(jsonLd, faqId);
   if (!faq) {
-    throw new Error('Nó FAQPage não encontrado no JSON-LD');
+    throw new Error(`Nó FAQPage ${faqId} não encontrado no JSON-LD`);
   }
   if (faq['@type'] !== 'FAQPage') {
     throw new Error('Nó de perguntas não é do tipo FAQPage');
@@ -319,19 +386,31 @@ function checkNoPricing(jsonLd) {
   return true;
 }
 
-function checkFaqVisibleInDist() {
-  const html = readFile(path.join(process.cwd(), 'dist', 'index.html'));
+function checkFaqVisibleInHtml(html, jsonLd, faqId) {
+  const faq = findGraphNode(jsonLd, faqId);
   const text = removeTags(html);
-  const required = ['Quanto tempo dura o passeio?', 'E se chover?'];
-  for (const phrase of required) {
-    if (!text.includes(phrase)) {
-      throw new Error(`dist/index.html deve conter o texto visível: ${phrase}`);
+  for (const item of faq.mainEntity) {
+    if (!text.includes(item.name)) {
+      throw new Error(`A pergunta não está no texto visível da página: ${item.name}`);
+    }
+    if (!text.includes(item.acceptedAnswer.text)) {
+      throw new Error(`A resposta não está no texto visível da página: ${item.name}`);
     }
   }
   return true;
 }
 
-function runChecks() {
+function checkPhrasesAbsent(html, phrases) {
+  const text = removeTags(html);
+  for (const phrase of phrases) {
+    if (text.includes(phrase)) {
+      throw new Error(`O texto visível não deve conter: ${phrase}`);
+    }
+  }
+  return true;
+}
+
+async function runChecks() {
   let checkCount = 0;
   
   try {
@@ -358,7 +437,7 @@ function runChecks() {
     // Check md files
     const mdPath = path.join(distPath, 'md');
     checkFileExists(mdPath);
-    const requiredMdFiles = ['index.md', 'about.md', 'contact.md', 'privacy.md', '404.md'];
+    const requiredMdFiles = ['index.md', 'en.md', 'es.md', 'about.md', 'contact.md', 'privacy.md', '404.md'];
     for (const file of requiredMdFiles) {
       checkFileExists(path.join(mdPath, file));
       checkCount++;
@@ -422,23 +501,104 @@ function runChecks() {
     checkSitemapXml();
     checkCount += 1; // This check covers multiple assertions
 
-    // 10. Check FAQPage node in index.html JSON-LD
-    const rootIndexHtml = readFile(path.join(process.cwd(), 'index.html'));
-    const rootJsonLd = parseJsonLd(rootIndexHtml);
-    checkFaqPage(rootJsonLd);
-    checkCount += 2; // Node + 12 items and completeness
+    // 10. Check each language page in dist/
+    const seoUrl = pathToFileURL(path.join(process.cwd(), 'src', 'seo.js')).href;
+    const { pages, siteUrl } = await import(seoUrl);
+    const expectedAlternates = {
+      'pt-BR': `${siteUrl}${pages.pt.path}`,
+      en: `${siteUrl}${pages.en.path}`,
+      es: `${siteUrl}${pages.es.path}`,
+      'x-default': `${siteUrl}${pages.pt.path}`
+    };
 
-    // 11. Check Person node and founder/employee references
-    checkPersonAndReferences(rootJsonLd);
-    checkCount += 2; // Person node + founder/employee references
+    for (const language of ['pt', 'en', 'es']) {
+      const page = pages[language];
+      const pageUrl = `${siteUrl}${page.path}`;
+      const html = readFile(path.join(distPath, page.file));
 
-    // 12. Check no pricing fields in JSON-LD
-    checkNoPricing(rootJsonLd);
-    checkCount += 1;
+      const htmlLang = checkHtmlLang(html);
+      if (htmlLang !== page.htmlLang) {
+        throw new Error(`${page.file} deve ter html lang=${page.htmlLang} (atual: ${htmlLang})`);
+      }
+      checkCount += 1;
 
-    // 13. Check FAQ questions visible in dist/index.html
-    checkFaqVisibleInDist();
-    checkCount += 1;
+      const canonical = checkCanonical(html);
+      if (canonical !== pageUrl) {
+        throw new Error(`${page.file} deve ter canonical ${pageUrl} (atual: ${canonical})`);
+      }
+      checkCount += 1;
+
+      checkAlternateHreflangs(html, expectedAlternates);
+      checkCount += 1;
+
+      const title = checkTitle(html);
+      if (title !== page.title) {
+        throw new Error(`${page.file} deve ter o título de pages (atual: ${title})`);
+      }
+      checkCount += 1;
+
+      const description = checkMetaDescription(html);
+      if (description !== page.description) {
+        throw new Error(`${page.file} deve ter a descrição de pages`);
+      }
+      checkCount += 1;
+
+      const ogUrl = checkOgUrl(html);
+      if (ogUrl !== canonical) {
+        throw new Error(`${page.file} deve ter og:url igual ao canonical`);
+      }
+      checkCount += 1;
+
+      const jsonLd = parseJsonLd(html);
+      checkCount += 1;
+
+      checkPhrasesAbsent(html, ['You need to enable JavaScript']);
+      checkCount += 1;
+
+      checkNoPricing(jsonLd);
+      checkCount += 1;
+
+      const faqId = `${pageUrl}#perguntas`;
+      checkFaqPage(jsonLd, faqId);
+      checkCount += 2;
+
+      checkFaqVisibleInHtml(html, jsonLd, faqId);
+      checkCount += 1;
+
+      checkPersonAndReferences(jsonLd);
+      checkCount += 2;
+
+      if (language !== 'pt') {
+        checkPhrasesAbsent(html, ['Quanto tempo dura o passeio?', 'E se chover?']);
+        checkCount += 1;
+      }
+    }
+
+    const portugueseLabelPhrases = [
+      "Trilha ao amanhecer",
+      "Baile funk",
+      "Jet ski",
+      "Passeio turístico na Rocinha com vista para a comunidade e montanhas",
+      "Graffiti colorido nas vielas da Rocinha",
+      "Trilha guiada pela Rocinha com grupo de turistas",
+      "Vista do Rio de Janeiro a partir de um mirante na Rocinha",
+      "Cristo Redentor visto entre as montanhas do Rio de Janeiro",
+      "QR Code para seguir a WL Tour no Instagram",
+      "Print de depoimento de cliente da WL Tour",
+      "Abrir menu",
+      "Abrir mídia",
+      "Abrir galeria",
+      "Visualização de",
+      "Fechar mídia",
+      "Mídia anterior",
+      "Próxima mídia"
+    ];
+
+    for (const language of ["en", "es"]) {
+      const html = readFile(path.join(distPath, pages[language].file));
+      checkNoPortugueseLabels(html, portugueseLabelPhrases, pages[language].file);
+      checkCount += 1;
+    }
 
     console.log(`OK: ${checkCount} verificações`);
     return true;

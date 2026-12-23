@@ -1,3 +1,5 @@
+import { pages } from "./seo.js";
+
 const supportedLanguages = ["pt", "en", "es"];
 const storageKey = "wl-language";
 const botPattern = /bot\/|google-inspectiontool/i;
@@ -10,15 +12,30 @@ function normalizeLanguage(value) {
   return supportedLanguages.includes(base) ? base : null;
 }
 
-export function detectLanguage() {
-  const linkLanguage = normalizeLanguage(new URLSearchParams(location.search).get("lang"));
-  if (linkLanguage) {
-    try {
-      localStorage.setItem(storageKey, linkLanguage);
-    } catch {
-      // armazenamento bloqueado: o idioma do link vale mesmo sem gravar
+function languageFromPath(pathname) {
+  for (const language of supportedLanguages) {
+    const pagePath = pages[language].path;
+    if (pagePath === "/") {
+      continue;
     }
-    return linkLanguage;
+    if (pathname === pagePath || pathname === `${pagePath}/`) {
+      return language;
+    }
+  }
+  return null;
+}
+
+export function detectLanguage() {
+  const requestedLanguage =
+    normalizeLanguage(new URLSearchParams(location.search).get("lang")) ??
+    languageFromPath(location.pathname);
+  if (requestedLanguage) {
+    try {
+      localStorage.setItem(storageKey, requestedLanguage);
+    } catch {
+      // armazenamento bloqueado: o idioma pedido vale mesmo sem gravar
+    }
+    return requestedLanguage;
   }
 
   const userAgent = String(navigator.userAgent ?? "");
@@ -51,8 +68,11 @@ export function saveLanguage(language) {
   }
 
   const url = new URL(location.href);
-  if (url.searchParams.has("lang") && url.searchParams.get("lang") !== language) {
-    url.searchParams.set("lang", language);
-    history.replaceState(history.state, "", url);
+  url.pathname = pages[language].path;
+  if (language === "pt") {
+    url.searchParams.set("lang", "pt");
+  } else {
+    url.searchParams.delete("lang");
   }
+  history.replaceState(history.state, "", url);
 }

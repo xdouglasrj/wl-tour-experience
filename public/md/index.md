@@ -47,6 +47,8 @@ das 07:00 às 21:00. O tempo habitual de resposta é de 5 a 10 minutos.
 
 ## Outras páginas
 
+- [English](/md/en.md)
+- [Español](/md/es.md)
 - [Sobre](/md/about.md)
 - [Contato](/md/contact.md)
 - [Privacidade](/md/privacy.md)
