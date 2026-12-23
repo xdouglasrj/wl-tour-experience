@@ -1025,6 +1025,10 @@ main section.instagram {
   }
   .hero-photo {
     background-image: url("./assets/hero-rocinha-mobile.png");
+    background-image: image-set(
+      url("./assets/hero-rocinha-mobile.webp") type("image/webp"),
+      url("./assets/hero-rocinha-mobile.png") type("image/png")
+    );
     background-position: center;
     transform-origin: center center;
   }
