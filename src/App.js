@@ -375,6 +375,8 @@ const localized = {
       about: "SOBRE",
       privacy: "PRIVACIDADE",
       faq: "PERGUNTAS FREQUENTES",
+      tour: "Como funciona o passeio",
+      tourHref: "/passeio-na-rocinha",
     },
     benefits,
     faq: [
@@ -491,6 +493,8 @@ const localized = {
       about: "ABOUT",
       privacy: "PRIVACY",
       faq: "FREQUENTLY ASKED QUESTIONS",
+      tour: "How the tour works",
+      tourHref: "/en/rocinha-favela-tour",
     },
     benefits: [
       [
@@ -618,6 +622,8 @@ const localized = {
       about: "SOBRE",
       privacy: "PRIVACIDAD",
       faq: "PREGUNTAS FRECUENTES",
+      tour: "Cómo funciona el tour",
+      tourHref: "/es/tour-favela-rocinha",
     },
     benefits: [
       [
@@ -1439,6 +1445,7 @@ function App({ initialLanguage = "pt" }) {
         </div>
         <div className="footer-note">
           <div className="footer-links">
+            <a href={l.labels.tourHref} data-testid="footer-tour-link">{l.labels.tour}</a>
             <a href="/about">{l.labels.about}</a>
             <a href="/contact">{l.labels.contactPage}</a>
             <a href="/privacy">{l.labels.privacy}</a>

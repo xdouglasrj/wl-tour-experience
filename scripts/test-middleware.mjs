@@ -82,6 +82,30 @@ try {
     "A rota /es deve usar public/md/es.md"
   );
 
+  const paginaPasseio = await requisitar("/passeio-na-rocinha", "text/markdown");
+  verificar(paginaPasseio.status, 200, "A rota /passeio-na-rocinha deve responder com status 200");
+  verificar(
+    await paginaPasseio.text(),
+    await lerMarkdown("passeio-na-rocinha.md"),
+    "A rota /passeio-na-rocinha deve usar public/md/passeio-na-rocinha.md"
+  );
+
+  const paginaPasseioEmIngles = await requisitar("/en/rocinha-favela-tour", "text/markdown");
+  verificar(paginaPasseioEmIngles.status, 200, "A rota /en/rocinha-favela-tour deve responder com status 200");
+  verificar(
+    await paginaPasseioEmIngles.text(),
+    await lerMarkdown("rocinha-favela-tour.md"),
+    "A rota /en/rocinha-favela-tour deve usar public/md/rocinha-favela-tour.md"
+  );
+
+  const paginaPasseioEmEspanhol = await requisitar("/es/tour-favela-rocinha", "text/markdown");
+  verificar(paginaPasseioEmEspanhol.status, 200, "A rota /es/tour-favela-rocinha deve responder com status 200");
+  verificar(
+    await paginaPasseioEmEspanhol.text(),
+    await lerMarkdown("tour-favela-rocinha.md"),
+    "A rota /es/tour-favela-rocinha deve usar public/md/tour-favela-rocinha.md"
+  );
+
   const paginaInexistente = await requisitar("/nao-existe-123", "text/markdown");
   verificar(paginaInexistente.status, 404, "A rota inexistente deve responder com status 404");
   verificar(

@@ -48,6 +48,7 @@ usual reply time is 5 to 10 minutes.
 
 ## Other pages
 
+- [How the Rocinha tour works](/md/rocinha-favela-tour.md)
 - [Português](/md/index.md)
 - [Español](/md/es.md)
 - [Instructions for agents](/llms.txt)

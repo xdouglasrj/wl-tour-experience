@@ -14,7 +14,10 @@ export default async function middleware(request) {
         "/privacy": "/md/privacy.md",
         "/sobre": "/md/about.md",
         "/contato": "/md/contact.md",
-        "/privacidade": "/md/privacy.md"
+        "/privacidade": "/md/privacy.md",
+        "/passeio-na-rocinha": "/md/passeio-na-rocinha.md",
+        "/en/rocinha-favela-tour": "/md/rocinha-favela-tour.md",
+        "/es/tour-favela-rocinha": "/md/tour-favela-rocinha.md"
       };
 
       const { pathname } = new URL(request.url);

@@ -36,6 +36,9 @@ segurança pública, preços de outras operadoras, transporte urbano ou hospedag
 - [Home](https://www.wlfavelatour.com.br/md/index.md): oferta, roteiro, preço e contato.
 - [Home em inglês](https://www.wlfavelatour.com.br/md/en.md): the tour, route and contact in English.
 - [Home em espanhol](https://www.wlfavelatour.com.br/md/es.md): el paseo, el recorrido y el contacto en español.
+- [Como funciona o passeio](https://www.wlfavelatour.com.br/md/passeio-na-rocinha.md): paradas, segurança, como chegar, pagamento e reserva.
+- [How the Rocinha tour works](https://www.wlfavelatour.com.br/md/rocinha-favela-tour.md): stops, safety, getting there, payment and booking.
+- [Cómo funciona el tour](https://www.wlfavelatour.com.br/md/tour-favela-rocinha.md): paradas, seguridad, cómo llegar, pago y reserva.
 - [Sobre](https://www.wlfavelatour.com.br/md/about.md): quem é o guia e como o negócio opera.
 - [Contato](https://www.wlfavelatour.com.br/md/contact.md): canais, horários e ponto de encontro.
 - [Privacidade](https://www.wlfavelatour.com.br/md/privacy.md): dados tratados e direitos do titular.

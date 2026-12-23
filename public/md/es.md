@@ -49,6 +49,7 @@ tiempo habitual de respuesta es de 5 a 10 minutos.
 
 ## Otras páginas
 
+- [Cómo funciona el tour](/md/tour-favela-rocinha.md)
 - [Português](/md/index.md)
 - [English](/md/en.md)
 - [Instrucciones para agentes](/llms.txt)

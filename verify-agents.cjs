@@ -307,6 +307,9 @@ function checkSitemapXml() {
     'https://www.wlfavelatour.com.br/',
     'https://www.wlfavelatour.com.br/en',
     'https://www.wlfavelatour.com.br/es',
+    'https://www.wlfavelatour.com.br/passeio-na-rocinha',
+    'https://www.wlfavelatour.com.br/en/rocinha-favela-tour',
+    'https://www.wlfavelatour.com.br/es/tour-favela-rocinha',
     'https://www.wlfavelatour.com.br/about',
     'https://www.wlfavelatour.com.br/contact',
     'https://www.wlfavelatour.com.br/privacy'
@@ -316,6 +319,11 @@ function checkSitemapXml() {
     if (!content.includes(`<loc>${url}</loc>`)) {
       throw new Error(`sitemap.xml deve conter a URL: ${url}`);
     }
+  }
+  
+  const locCount = (content.match(/<loc>/g) || []).length;
+  if (locCount !== 9) {
+    throw new Error(`sitemap.xml deve conter exatamente 9 páginas (atual: ${locCount})`);
   }
   
   return true;
@@ -437,7 +445,7 @@ async function runChecks() {
     // Check md files
     const mdPath = path.join(distPath, 'md');
     checkFileExists(mdPath);
-    const requiredMdFiles = ['index.md', 'en.md', 'es.md', 'about.md', 'contact.md', 'privacy.md', '404.md'];
+    const requiredMdFiles = ['index.md', 'en.md', 'es.md', 'about.md', 'contact.md', 'privacy.md', '404.md', 'passeio-na-rocinha.md', 'rocinha-favela-tour.md', 'tour-favela-rocinha.md'];
     for (const file of requiredMdFiles) {
       checkFileExists(path.join(mdPath, file));
       checkCount++;
@@ -569,9 +577,87 @@ async function runChecks() {
       checkCount += 2;
 
       if (language !== 'pt') {
-        checkPhrasesAbsent(html, ['Quanto tempo dura o passeio?', 'E se chover?']);
+        checkPhrasesAbsent(html, ['Quanto tempo dura o passeio?', 'E se chover?', 'Trilha ao amanhecer']);
         checkCount += 1;
       }
+    }
+
+    const tourPages = [
+      {
+        file: 'passeio-na-rocinha.html',
+        path: '/passeio-na-rocinha',
+        htmlLang: 'pt-BR',
+        markdown: '/md/passeio-na-rocinha.md'
+      },
+      {
+        file: 'en/rocinha-favela-tour.html',
+        path: '/en/rocinha-favela-tour',
+        htmlLang: 'en',
+        markdown: '/md/rocinha-favela-tour.md'
+      },
+      {
+        file: 'es/tour-favela-rocinha.html',
+        path: '/es/tour-favela-rocinha',
+        htmlLang: 'es',
+        markdown: '/md/tour-favela-rocinha.md'
+      }
+    ];
+    const expectedTourAlternates = {
+      'pt-BR': `${siteUrl}/passeio-na-rocinha`,
+      en: `${siteUrl}/en/rocinha-favela-tour`,
+      es: `${siteUrl}/es/tour-favela-rocinha`,
+      'x-default': `${siteUrl}/en/rocinha-favela-tour`
+    };
+
+    for (const page of tourPages) {
+      const pageUrl = `${siteUrl}${page.path}`;
+      const html = readFile(path.join(distPath, page.file));
+
+      const htmlLang = checkHtmlLang(html);
+      if (htmlLang !== page.htmlLang) {
+        throw new Error(`${page.file} deve ter html lang=${page.htmlLang} (atual: ${htmlLang})`);
+      }
+      checkCount += 1;
+
+      const canonical = checkCanonical(html);
+      if (canonical !== pageUrl) {
+        throw new Error(`${page.file} deve ter canonical ${pageUrl} (atual: ${canonical})`);
+      }
+      checkCount += 1;
+
+      checkAlternateHreflangs(html, expectedTourAlternates);
+      checkCount += 1;
+
+      const jsonLdMatch = html.match(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+      if (!jsonLdMatch) {
+        throw new Error(`${page.file} deve conter JSON-LD`);
+      }
+      let jsonLd;
+      try {
+        jsonLd = JSON.parse(jsonLdMatch[1]);
+      } catch (e) {
+        throw new Error(`${page.file} JSON-LD inválido: ${e.message}`);
+      }
+      if (jsonLd['@type'] !== 'WebPage' || !jsonLd.mainEntity || jsonLd.mainEntity['@type'] !== 'TouristTrip') {
+        throw new Error(`${page.file} deve ter WebPage com mainEntity TouristTrip`);
+      }
+      checkNoPricing(jsonLd);
+      checkCount += 1;
+
+      const h2Count = (html.match(/<h2\b/gi) || []).length;
+      if (h2Count !== 10) {
+        throw new Error(`${page.file} deve ter 10 h2 (atual: ${h2Count})`);
+      }
+      checkCount += 1;
+
+      checkPhrasesAbsent(html, ['R$', 'US$', '€']);
+      checkCount += 1;
+
+      const markdownHref = checkAlternateMarkdown(html);
+      if (markdownHref !== `${siteUrl}${page.markdown}`) {
+        throw new Error(`${page.file} deve ter alternate markdown ${siteUrl}${page.markdown} (atual: ${markdownHref})`);
+      }
+      checkCount += 1;
     }
 
     const portugueseLabelPhrases = [
