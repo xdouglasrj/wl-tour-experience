@@ -635,8 +635,10 @@ main section:not(.hero) {
   align-items: start;
   transition: padding 0.25s;
 }
-.timeline-item:hover {
-  padding-left: 10px;
+@media (hover: hover) and (pointer: fine) {
+  .timeline-item:hover {
+    padding-left: 10px;
+  }
 }
 .timeline-item h3 {
   margin: 0 0 9px;
