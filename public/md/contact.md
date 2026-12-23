@@ -44,7 +44,9 @@ Para que a resposta já venha com data, horário e valor fechados, informe:
 
 ## Pagamento e cancelamento
 
-O pagamento é feito ao final do passeio, em real, dólar, euro ou cartão de
-crédito. Em dia de muita chuva o passeio é adiado, porque o voo de drone não
-acontece e o trajeto de moto fica perigoso; a nova data é combinada pelo mesmo
-WhatsApp.
+O pagamento é combinado com o guia: pode ser metade no início e metade no fim,
+tudo no início ou tudo no fim, em real, dólar, euro ou cartão de crédito. Em dia
+de muita chuva o passeio é remarcado para o próximo dia de tempo estável, porque
+andar de moto na chuva é perigoso e o drone não voa; a nova data é combinada pelo
+mesmo WhatsApp. Como nada é cobrado antes de o passeio começar, não há o que
+devolver: se a nova data não servir, é só desmarcar, sem custo.

@@ -376,7 +376,7 @@ const localized = {
       },
       {
         q: "O que está incluído?",
-        a: "Deslocamento de moto táxi, espetáculo de capoeira, vídeo de drone e visita a uma laje para fotos.",
+        a: "Deslocamento de moto táxi, espetáculo de capoeira e visita a uma laje para fotos. O vídeo de drone é opcional e pago à parte.",
       },
       {
         q: "O que não está incluído?",
@@ -392,9 +392,12 @@ const localized = {
       },
       {
         q: "Em quais idiomas o passeio é conduzido?",
-        a: "O Wallace conduz em português e espanhol. O atendimento também é feito em inglês.",
+        a: "O Wallace conduz em português e espanhol. O passeio também é conduzido em inglês, mediante agendamento.",
       },
-      { q: "Como funciona o pagamento?", a: "O pagamento é feito ao final do passeio." },
+      {
+        q: "Como funciona o pagamento?",
+        a: "O pagamento é combinado com o guia: pode ser metade no início e metade no fim, tudo no início ou tudo no fim.",
+      },
       {
         q: "Quais formas de pagamento são aceitas?",
         a: "Real, dólar, euro e cartão de crédito.",
@@ -405,7 +408,7 @@ const localized = {
       },
       {
         q: "E se chover?",
-        a: "Em dia de muita chuva o passeio é adiado: a filmagem de drone não acontece e andar de moto na chuva é perigoso.",
+        a: "Em dia de muita chuva o passeio é remarcado para o próximo dia de tempo estável: andar de moto na chuva é perigoso e o drone não voa. Como nada é cobrado antes de o passeio começar, não há o que devolver. Se você não puder esperar a nova data, é só desmarcar, sem custo.",
       },
     ],
   },
@@ -475,7 +478,7 @@ const localized = {
       },
       {
         q: "What is included?",
-        a: "Motorcycle taxi ride, a capoeira performance, a drone video and a visit to a rooftop for photos.",
+        a: "Motorcycle taxi ride, a capoeira performance and a visit to a rooftop for photos. The drone video is optional and charged separately.",
       },
       {
         q: "What is not included?",
@@ -491,9 +494,12 @@ const localized = {
       },
       {
         q: "Which languages is the tour guided in?",
-        a: "Wallace guides in Portuguese and Spanish. Support is also available in English.",
+        a: "Wallace guides in Portuguese and Spanish. Tours in English are also available by prior arrangement.",
       },
-      { q: "How does payment work?", a: "Payment is made at the end of the tour." },
+      {
+        q: "How does payment work?",
+        a: "Payment is arranged with your guide: half at the start and half at the end, all at the start, or all at the end.",
+      },
       {
         q: "Which payment methods are accepted?",
         a: "Brazilian real, US dollar, euro and credit card.",
@@ -504,7 +510,7 @@ const localized = {
       },
       {
         q: "What happens if it rains?",
-        a: "On a very rainy day the tour is postponed: the drone cannot film and riding a motorcycle in the rain is dangerous.",
+        a: "On a very rainy day the tour is rescheduled to the next day with stable weather: riding a motorcycle in the rain is dangerous and the drone cannot fly. Since nothing is charged before the tour starts, there is nothing to refund. If you cannot wait for the new date, just cancel, at no cost.",
       },
     ],
   },
@@ -580,7 +586,7 @@ const localized = {
       },
       {
         q: "¿Qué incluye?",
-        a: "Traslado en mototaxi, espectáculo de capoeira, video con dron y visita a una azotea para fotos.",
+        a: "Traslado en mototaxi, espectáculo de capoeira y visita a una azotea para fotos. El video con dron es opcional y se paga aparte.",
       },
       {
         q: "¿Qué no incluye?",
@@ -596,11 +602,11 @@ const localized = {
       },
       {
         q: "¿En qué idiomas se guía el paseo?",
-        a: "Wallace guía en portugués y español. La atención también se hace en inglés.",
+        a: "Wallace guía en portugués y español. El paseo también se hace en inglés, con reserva previa.",
       },
       {
         q: "¿Cómo funciona el pago?",
-        a: "El pago se hace al final del paseo.",
+        a: "El pago se acuerda con el guía: la mitad al inicio y la mitad al final, todo al inicio o todo al final.",
       },
       {
         q: "¿Qué formas de pago se aceptan?",
@@ -612,7 +618,7 @@ const localized = {
       },
       {
         q: "¿Y si llueve?",
-        a: "En día de mucha lluvia el paseo se aplaza: el dron no puede filmar y andar en moto bajo la lluvia es peligroso.",
+        a: "En día de mucha lluvia el paseo se reprograma para el próximo día de tiempo estable: andar en moto bajo la lluvia es peligroso y el dron no vuela. Como no se cobra nada antes de que el paseo comience, no hay nada que devolver. Si no puedes esperar la nueva fecha, solo cancela, sin costo.",
       },
     ],
   },
@@ -1023,10 +1029,10 @@ function App() {
                 }}
               >
                 {language === "pt"
-                  ? "Registros aéreos sujeitos às condições climáticas, operacionais e às regras aplicáveis."
+                  ? "Registro aéreo opcional e pago à parte, sujeito às condições climáticas, operacionais e às regras aplicáveis."
                   : language === "en"
-                    ? "Aerial records subject to weather, operational conditions and applicable rules."
-                    : "Registros aéreos sujetos a condiciones climáticas, operativas y reglas aplicables."}
+                    ? "Aerial recording is optional and charged separately, subject to weather, operational conditions and applicable rules."
+                    : "Registro aéreo opcional y con costo aparte, sujeto a condiciones climáticas, operativas y reglas aplicables."}
               </span>
             </p>
           </section>

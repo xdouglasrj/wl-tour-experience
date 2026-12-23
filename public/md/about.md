@@ -11,21 +11,22 @@ entrega.
 O guia e anfitrião é o próprio Wallace. Ele acompanha o grupo do início ao fim,
 apresenta os moradores e os pontos do percurso, e responde pessoalmente pelo
 atendimento no WhatsApp. São dois anos e meio de experiência com turismo na
-região. Wallace conduz o passeio em português e espanhol, e oferece suporte em
-inglês durante todo o atendimento.
+região. Wallace conduz o passeio em português e espanhol. O passeio também é
+conduzido em inglês, mediante agendamento.
 
 ## O que a empresa faz
 
 O serviço principal é o **Tour na Favela**: um passeio guiado de cerca de duas
-horas pela Rocinha, com deslocamento de moto táxi, espetáculo de capoeira, vídeo
-de drone e visita a uma laje com vista para fotos. O percurso passa pelo topo do
-morro, pela vista panorâmica, pelo graffiti, pelo campo de futebol, pela Curva do
-S e por uma rua popular. Também são atendidos o Vidigal e a trilha do Morro Dois
-Irmãos.
+horas pela Rocinha, com deslocamento de moto táxi, espetáculo de capoeira e visita
+a uma laje com vista para fotos. O vídeo de drone é opcional e pago à parte. O
+percurso passa pelo topo do morro, pela vista panorâmica, pelo graffiti, pelo
+campo de futebol, pela Curva do S e por uma rua popular. Também são atendidos
+o Vidigal e a trilha do Morro Dois Irmãos.
 
 O passeio acontece todos os dias, das 09:00 às 17:00, no formato privado ou
 compartilhado. O valor é informado no atendimento pelo WhatsApp, porque varia
-conforme o grupo e a data. O pagamento é feito ao final, em real, dólar, euro
+conforme o grupo e a data. O pagamento é combinado com o guia: pode ser metade
+no início e metade no fim, tudo no início ou tudo no fim, em real, dólar, euro
 ou cartão de crédito.
 
 ## Quem é atendido

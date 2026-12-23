@@ -19,24 +19,26 @@ por Wallace Oliveira, nascido e criado na Rocinha.
 | Formato | Privado ou compartilhado |
 | Ponto de encontro | Saída C do metrô São Conrado — início e término no mesmo local |
 | Áreas | Rocinha, Vidigal e trilha do Morro Dois Irmãos |
-| Idiomas | Português e espanhol na condução; suporte em inglês |
-| Pagamento | Ao final do passeio, em real, dólar, euro ou cartão de crédito |
+| Idiomas | Português e espanhol; em inglês, mediante agendamento |
+| Pagamento | Combinado com o guia: metade no início e metade no fim, tudo no início ou tudo no fim. Real, dólar, euro ou cartão de crédito |
 
-**Incluído:** deslocamento de moto táxi, espetáculo de capoeira, vídeo de drone e
-visita a uma laje para fotos.
+**Incluído:** deslocamento de moto táxi, espetáculo de capoeira e visita a uma
+laje para fotos.
 
-**Não incluído:** bebidas, como caipirinha e cerveja.
+**Não incluído:** bebidas, como caipirinha e cerveja, e o vídeo de drone, que é
+opcional e pago à parte.
 
-**Chuva:** em dia de muita chuva o passeio é adiado, porque a filmagem de drone
-não acontece e andar de moto na chuva fica perigoso.
+**Chuva:** em dia de muita chuva o passeio é remarcado para o próximo dia de tempo
+estável, porque andar de moto na chuva é perigoso e o drone não voa. Como nada é
+cobrado antes de o passeio começar, não há o que devolver.
 
 **Idade:** não há idade mínima, desde que a criança esteja acompanhada de
 responsável legal maior de 18 anos.
 
 ## Roteiro
 
-Subida até o topo, vista panorâmica, capoeira, laje com vista, registro aéreo,
-graffiti, futebol, Curva do S e rua popular.
+Subida até o topo, vista panorâmica, capoeira, laje com vista, registro aéreo
+(opcional), graffiti, futebol, Curva do S e rua popular.
 
 ## Como reservar
 
