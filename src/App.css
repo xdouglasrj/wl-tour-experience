@@ -593,7 +593,7 @@ main section:not(.hero) {
 .story-copy .story-kicker {
   margin-left: 30px;
 }
-@media (min-width: 801px) {
+@media (min-width: 861px) {
   .story-copy .story-kicker {
     margin-left: 42px;
   }
@@ -791,6 +791,7 @@ main section:not(.hero) {
    top: 25%;
    font-size: 110px;
    color: rgba(232, 165, 33, 0.15);
+   pointer-events: none;
 }
 .instagram {
   display: grid;
@@ -868,6 +869,7 @@ main section.instagram {
   top: 30px;
   color: rgba(232, 165, 33, 0.1);
   font: 300px/0.8 "Bebas Neue";
+  pointer-events: none;
 }
 .final-cta .display-title {
   position: relative;
@@ -1013,7 +1015,7 @@ main section.instagram {
 .delay-3 {
   transition-delay: 0.34s;
 }
-@media (max-width: 800px) {
+@media (max-width: 860px) {
   /* A altura mínima móvel preserva o enquadramento aprovado em telas baixas. */
   .curtain-photo {
     min-height: 760px;

@@ -121,4 +121,8 @@ table th {
   main {
     padding: 48px 16px 80px;
   }
+
+  table td:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
 }
