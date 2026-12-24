@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { useEffect } from "react";
 import posts from "./blog/posts.json";
 import { pages } from "./seo";
 import "./Blog.css";
@@ -80,10 +79,12 @@ export function BlogList({ language, currentId }) {
   );
 }
 
-// A troca da fonte encolhe a página durante a rolagem e desloca a matéria.
-function alignOnArrival() {
+// A troca da fonte encolhe a página durante a rolagem e desloca a seção.
+export function alignOnArrival() {
+  const id = location.hash.slice(1);
   if (
-    location.hash !== "#post" ||
+    !id ||
+    !document.getElementById(id) ||
     performance.getEntriesByType("navigation")[0]?.type !== "navigate"
   ) {
     return;
@@ -94,7 +95,7 @@ function alignOnArrival() {
   const giveUp = () => controller.abort();
   const align = () => {
     document.fonts.ready.then(() => {
-      if (!signal.aborted) document.getElementById("post").scrollIntoView();
+      if (!signal.aborted) document.getElementById(id).scrollIntoView();
     });
   };
 
@@ -112,8 +113,6 @@ function alignOnArrival() {
 }
 
 export function Article({ post, language, html, children }) {
-  useEffect(alignOnArrival, []);
-
   const text = post[language];
   const labels = blogTexts[language];
 

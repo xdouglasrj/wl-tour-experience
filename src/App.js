@@ -8,7 +8,7 @@ import {
   X,
 } from "lucide-react";
 import "./App.css";
-import { Article, BlogList, blogTexts, formatPostDate } from "./Blog";
+import { alignOnArrival, Article, BlogList, blogTexts, formatPostDate } from "./Blog";
 import posts from "./blog/posts.json";
 import { detectLanguage, languageUrl, saveLanguage } from "./language";
 import { pages } from "./seo";
@@ -972,6 +972,7 @@ function App({ initialLanguage = "pt", postId, articleHtml }) {
     }
     setLanguage(detected);
   }, [initialLanguage, post]);
+  useEffect(alignOnArrival, []);
   useEffect(() => {
     if (post) {
       return;
