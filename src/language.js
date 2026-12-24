@@ -13,16 +13,27 @@ function normalizeLanguage(value) {
 }
 
 function languageFromPath(pathname) {
-  for (const language of supportedLanguages) {
-    const pagePath = pages[language].path;
-    if (pagePath === "/") {
-      continue;
-    }
-    if (pathname === pagePath || pathname === `${pagePath}/`) {
-      return language;
-    }
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    return "en";
+  }
+  if (pathname === "/es" || pathname.startsWith("/es/")) {
+    return "es";
+  }
+  if (pathname.startsWith("/blog/")) {
+    return "pt";
   }
   return null;
+}
+
+export function languageUrl(path) {
+  const url = new URL(location.href);
+  url.pathname = path;
+  if (path === "/") {
+    url.searchParams.set("lang", "pt");
+  } else {
+    url.searchParams.delete("lang");
+  }
+  return url;
 }
 
 export function detectLanguage() {
@@ -67,12 +78,5 @@ export function saveLanguage(language) {
     // armazenamento bloqueado: segue atualizando o endereço
   }
 
-  const url = new URL(location.href);
-  url.pathname = pages[language].path;
-  if (language === "pt") {
-    url.searchParams.set("lang", "pt");
-  } else {
-    url.searchParams.delete("lang");
-  }
-  history.replaceState(history.state, "", url);
+  history.replaceState(history.state, "", languageUrl(pages[language].path));
 }

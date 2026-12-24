@@ -1,13 +1,18 @@
-import { readFileSync, writeFileSync } from "fs";
+import { mkdirSync, readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join, resolve } from "path";
 import { pages, siteUrl } from "../src/seo.js";
+import { markdownToHtml } from "./markdown.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const distDir = resolve(__dirname, "..", "dist");
 const distSsrDir = resolve(__dirname, "..", "dist-ssr");
+const blogDir = resolve(__dirname, "..", "src", "blog");
+const posts = JSON.parse(
+  readFileSync(resolve(blogDir, "posts.json"), "utf-8"),
+);
 const templatePath = join(distDir, "index.html");
 const ssrBundlePath = join(distSsrDir, "entry-server.js");
 
@@ -22,9 +27,13 @@ function escapeHtml(value) {
     .replace(/</g, "&lt;");
 }
 
-function buildHead(page) {
+function buildHead(
+  page,
+  alternates = Object.values(pages),
+  xDefaultPath = pages.pt.path,
+) {
   const url = pageUrl(page);
-  const alternateLinks = Object.values(pages).map(
+  const alternateLinks = alternates.map(
     (item) =>
       `<link rel="alternate" hreflang="${escapeHtml(item.htmlLang)}" href="${escapeHtml(pageUrl(item))}" />`,
   );
@@ -33,7 +42,7 @@ function buildHead(page) {
     `<meta name="description" content="${escapeHtml(page.description)}" />`,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     ...alternateLinks,
-    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(pageUrl(pages.pt))}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(`${siteUrl}${xDefaultPath}`)}" />`,
     `<link rel="alternate" type="text/markdown" href="${escapeHtml(`${siteUrl}${page.markdown}`)}" />`,
     `<meta property="og:title" content="${escapeHtml(page.shareTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(page.shareDescription)}" />`,
@@ -43,7 +52,7 @@ function buildHead(page) {
   return tags.join("\n    ");
 }
 
-function buildStructuredData(baseData, page, faqs, stops) {
+function buildStructuredData(baseData, page, faqs, stops, blogPosting) {
   const data = JSON.parse(JSON.stringify(baseData));
   const url = pageUrl(page);
   for (const node of data["@graph"]) {
@@ -71,17 +80,22 @@ function buildStructuredData(baseData, page, faqs, stops) {
       };
     }
   }
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${url}#pagina`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: page.htmlLang,
+    isPartOf: { "@id": `${siteUrl}/#site` },
+    about: { "@id": `${siteUrl}/#organizacao` },
+  };
+  if (blogPosting) {
+    data["@graph"].push(webPage, blogPosting);
+    return data;
+  }
   data["@graph"].push(
-    {
-      "@type": "WebPage",
-      "@id": `${url}#pagina`,
-      url,
-      name: page.title,
-      description: page.description,
-      inLanguage: page.htmlLang,
-      isPartOf: { "@id": `${siteUrl}/#site` },
-      about: { "@id": `${siteUrl}/#organizacao` },
-    },
+    webPage,
     {
       "@type": "FAQPage",
       "@id": `${url}#perguntas`,
@@ -114,6 +128,30 @@ if (!structuredDataMatch) {
 }
 const baseStructuredData = JSON.parse(structuredDataMatch[1]);
 
+function writePage({ page, appHtml, head, structuredData }) {
+  const structuredJson = JSON.stringify(structuredData, null, 2).replace(
+    /</g,
+    () => "\\u003c",
+  );
+  let html = template.replace(
+    /<html lang="[^"]*">/,
+    () => `<html lang="${escapeHtml(page.htmlLang)}">`,
+  );
+  html = html.replace(
+    /<div id="root"><\/div>/,
+    () => `<div id="root">${appHtml}</div>`,
+  );
+  html = html.replace("<!--cabeca-do-idioma-->", () => head);
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    () =>
+      `<script type="application/ld+json">\n${structuredJson}\n    </script>`,
+  );
+  const outputPath = join(distDir, page.file);
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, html, "utf-8");
+}
+
 // Importa o bundle SSR e renderiza o app
 const ssrModule = await import(`file:///${ssrBundlePath.replace(/\\/g, "/")}`);
 
@@ -125,30 +163,71 @@ for (const [language, page] of Object.entries(pages)) {
     ssrModule.faqByLanguage[language],
     ssrModule.routeByLanguage[language],
   );
-  const structuredJson = JSON.stringify(structuredData, null, 2).replace(
-    /</g,
-    () => "\\u003c",
-  );
 
-  let html = template.replace(
-    /<html lang="[^"]*">/,
-    () => `<html lang="${escapeHtml(page.htmlLang)}">`,
-  );
-  html = html.replace(
-    /<div id="root"><\/div>/,
-    () => `<div id="root">${appHtml}</div>`,
-  );
-  html = html.replace(
-    "<!--cabeca-do-idioma-->",
-    () => buildHead(page),
-  );
-  html = html.replace(
-    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-    () =>
-      `<script type="application/ld+json">\n${structuredJson}\n    </script>`,
-  );
+  writePage({ page, appHtml, head: buildHead(page), structuredData });
+}
 
-  writeFileSync(join(distDir, page.file), html, "utf-8");
+for (const post of posts) {
+  for (const [language, page] of Object.entries(pages)) {
+    const text = post[language];
+    const lastPart = text.path.split("/").pop();
+    const postPage = {
+      ...page,
+      file: `${text.path.replace(/^\//, "")}.html`,
+      path: text.path,
+      title: `${text.title} | WL Favela Tour`,
+      description: text.description,
+      shareTitle: text.title,
+      shareDescription: text.description,
+      markdown: `/md/${lastPart}.md`,
+    };
+    const markdown = readFileSync(
+      join(blogDir, `${post.id}.${language}.md`),
+      "utf-8",
+    );
+    const articleHtml = markdownToHtml(markdown);
+    const appHtml = ssrModule.default(language, post.id, articleHtml);
+    const url = pageUrl(postPage);
+    const blogPosting = {
+      "@type": "BlogPosting",
+      "@id": `${url}#post`,
+      headline: text.title,
+      description: text.description,
+      datePublished: post.date,
+      dateModified: post.date,
+      inLanguage: page.htmlLang,
+      image: `${siteUrl}${post.image}`,
+      url,
+      mainEntityOfPage: { "@id": `${url}#pagina` },
+      author: { "@id": `${siteUrl}/#organizacao` },
+      publisher: { "@id": `${siteUrl}/#organizacao` },
+    };
+    const structuredData = buildStructuredData(
+      baseStructuredData,
+      postPage,
+      null,
+      ssrModule.routeByLanguage[language],
+      blogPosting,
+    );
+    const alternates = Object.keys(pages).map((code) => ({
+      path: post[code].path,
+      htmlLang: pages[code].htmlLang,
+    }));
+
+    writePage({
+      page: postPage,
+      appHtml,
+      head: buildHead(postPage, alternates, post.en.path),
+      structuredData,
+    });
+
+    const mdOutputPath = join(distDir, "md", `${lastPart}.md`);
+    mkdirSync(dirname(mdOutputPath), { recursive: true });
+    const published = ssrModule.blogTexts[language].published;
+    const postDate = ssrModule.formatPostDate(post.date, language);
+    const md = `# ${text.title}\n\n${published} ${postDate} · ${text.label}\n\n${markdown}`;
+    writeFileSync(mdOutputPath, md, "utf-8");
+  }
 }
 
 console.log("Prerendering concluído com sucesso");

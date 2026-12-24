@@ -8,7 +8,9 @@ import {
   X,
 } from "lucide-react";
 import "./App.css";
-import { detectLanguage, saveLanguage } from "./language";
+import { Article, BlogList, blogTexts, formatPostDate } from "./Blog";
+import posts from "./blog/posts.json";
+import { detectLanguage, languageUrl, saveLanguage } from "./language";
 import { pages } from "./seo";
 
 const mediaFiles = {
@@ -904,11 +906,13 @@ function MediaPopup({ media, onClose, labels }) {
   );
 }
 
-function App({ initialLanguage = "pt" }) {
+function App({ initialLanguage = "pt", postId, articleHtml }) {
   const [language, setLanguage] = useState(initialLanguage);
   const [menu, setMenu] = useState(false);
   const [activeMedia, setActiveMedia] = useState(null);
   const mediaTriggerRef = useRef(null);
+  const post = posts.find((item) => item.id === postId);
+  const blog = blogTexts[language];
   const t = copy[language];
   const l = localized[language];
   const whatsappLink = `${C.whatsapp}?text=${encodeURIComponent(l.whatsappMessage)}`;
@@ -929,20 +933,52 @@ function App({ initialLanguage = "pt" }) {
     setLanguage(language);
     saveLanguage(language);
   };
+  const languageHref = (option) => {
+    if (post) {
+      return post[option].path;
+    }
+    if (option === "pt") {
+      return "/?lang=pt";
+    }
+    return pages[option].path;
+  };
   const handleLanguageClick = (event, nextLanguage) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
       return;
     }
     event.preventDefault();
+    if (post) {
+      if (nextLanguage === language) {
+        return;
+      }
+      const url = languageUrl(post[nextLanguage].path);
+      const postTop = document
+        .getElementById("post")
+        ?.getBoundingClientRect().top;
+      url.hash =
+        postTop !== undefined && postTop < window.innerHeight ? "post" : "";
+      location.assign(url);
+      return;
+    }
     chooseLanguage(nextLanguage);
   };
   useEffect(() => {
-    setLanguage(detectLanguage());
-  }, []);
+    const detected = detectLanguage();
+    if (post) {
+      if (detected !== initialLanguage) {
+        location.replace(languageUrl(post[detected].path));
+      }
+      return;
+    }
+    setLanguage(detected);
+  }, [initialLanguage, post]);
   useEffect(() => {
+    if (post) {
+      return;
+    }
     document.documentElement.lang = pages[language].htmlLang;
     document.title = pages[language].title;
-  }, [language]);
+  }, [language, post]);
   useEffect(() => {
     const blocks = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
@@ -997,7 +1033,7 @@ function App({ initialLanguage = "pt" }) {
               <a
                 key={option}
                 className={language === option ? "active" : ""}
-                href={option === "pt" ? "/?lang=pt" : pages[option].path}
+                href={languageHref(option)}
                 hrefLang={pages[option].htmlLang}
                 aria-current={language === option ? "true" : undefined}
                 onClick={(event) => handleLanguageClick(event, option)}
@@ -1032,13 +1068,27 @@ function App({ initialLanguage = "pt" }) {
           </div>
           <section className="hero" id="top" data-testid="hero-section">
             <div className="hero-content">
-              <p className="eyebrow reveal">{t.heroKicker}</p>
-              <h1 className="hero-title reveal delay-1">
-                {t.heroTitle.split("\n").map((line, i) => (
-                  <span key={line}>{line}</span>
-                ))}
+              <p className="eyebrow reveal">
+                {post
+                  ? `${blog.label} · ${formatPostDate(post.date, language)}`
+                  : t.heroKicker}
+              </p>
+              <h1
+                className={
+                  post
+                    ? "hero-title hero-title-post reveal delay-1"
+                    : "hero-title reveal delay-1"
+                }
+              >
+                {post
+                  ? post[language].title
+                  : t.heroTitle.split("\n").map((line, i) => (
+                      <span key={line}>{line}</span>
+                    ))}
               </h1>
-              <p className="hero-copy reveal delay-2">{t.heroBody}</p>
+              <p className="hero-copy reveal delay-2">
+                {post ? blog.heroBody : t.heroBody}
+              </p>
               <div className="hero-actions reveal delay-3">
                 <LinkCTA
                   href={whatsappLink}
@@ -1376,21 +1426,23 @@ function App({ initialLanguage = "pt" }) {
             <p className="micro qr-text">{l.scan}</p>
           </div>
         </section>
-        <section className="faq section-pad" id="faq" data-testid="faq-section">
-          <div className="section-label">{l.labels.faq}</div>
-          <div className="faq-list">
-            {l.faq.map((item, i) => (
-              <details
-                key={item.q}
-                className="faq-item reveal"
-                style={{ transitionDelay: revealDelays[i % revealDelays.length] }}
-              >
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        {!post && (
+          <section className="faq section-pad" id="faq" data-testid="faq-section">
+            <div className="section-label">{l.labels.faq}</div>
+            <div className="faq-list">
+              {l.faq.map((item, i) => (
+                <details
+                  key={item.q}
+                  className="faq-item reveal"
+                  style={{ transitionDelay: revealDelays[i % revealDelays.length] }}
+                >
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
         <section
           className="final-cta section-pad"
           id="contact"
@@ -1422,6 +1474,18 @@ function App({ initialLanguage = "pt" }) {
             </LinkCTA>
           </div>
         </section>
+        {post && (
+          <Article post={post} language={language} html={articleHtml}>
+            <LinkCTA
+              href={whatsappLink}
+              testid="post-whatsapp-button"
+              onClick={() => whatsapp("post")}
+            >
+              {t.primary}
+            </LinkCTA>
+          </Article>
+        )}
+        <BlogList language={language} currentId={post?.id} />
       </main>
       <MediaPopup media={activeMedia} onClose={closeMedia} labels={l.mediaPopup} />
       <footer className="footer">
