@@ -9,7 +9,7 @@ https://www.wlfavelatour.com.br/ e para o atendimento pelos canais oficiais.
 ## Quem é o responsável
 
 O responsável pelo tratamento dos dados é Wallace Oliveira, que opera a marca WL
-Tour Experience como empresa de área de serviço no Rio de Janeiro, sem endereço
+Favela Tour como empresa de área de serviço no Rio de Janeiro, sem endereço
 público de atendimento. Contato para qualquer assunto de privacidade:
 **Wallacetoretto37@gmail.com**.
 
