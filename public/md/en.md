@@ -47,6 +47,11 @@ street art, football, Curva do S and a popular street.
 Bookings are confirmed on WhatsApp +55 21 99555-0707, every day from 7:00 to 21:00. The
 usual reply time is 5 to 10 minutes.
 
+## Blog
+
+- [Is Rocinha safe? How to get there and what to see](/md/is-rocinha-safe.md)
+- [Rio de Janeiro tourist tax: how much, who pays and when it starts](/md/rio-tourist-tax.md)
+
 ## Other pages
 
 - [How the Rocinha tour works](/md/rocinha-favela-tour.md)

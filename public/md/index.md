@@ -46,6 +46,11 @@ Subida até o topo, vista panorâmica, capoeira, laje com vista, registro aéreo
 A reserva é confirmada por conversa no WhatsApp +55 21 99555-0707, todos os dias
 das 07:00 às 21:00. O tempo habitual de resposta é de 5 a 10 minutos.
 
+## Blog
+
+- [Rocinha é perigosa? Como chegar e o que ver](/md/rocinha-e-perigosa.md)
+- [Taxa de turismo no Rio: quanto é, quem paga e quando começa](/md/taxa-de-turismo-rio.md)
+
 ## Outras páginas
 
 - [Como funciona o passeio](/md/passeio-na-rocinha.md)

@@ -243,6 +243,28 @@ function checkVercelJson() {
     throw new Error('vercel.json deve ter uma regra de header para /(*) que aplique Vary contendo Accept');
   }
   
+  let redirectRulesFound = 0;
+  const requiredRedirects = [
+    { source: '/blog', destination: '/#blog' },
+    { source: '/en/blog', destination: '/en#blog' },
+    { source: '/es/blog', destination: '/es#blog' }
+  ];
+  
+  if (vercelJson.redirects && Array.isArray(vercelJson.redirects)) {
+    for (const redirect of vercelJson.redirects) {
+      for (const required of requiredRedirects) {
+        if (redirect.source === required.source && redirect.destination === required.destination && redirect.permanent === false) {
+          redirectRulesFound++;
+          break;
+        }
+      }
+    }
+  }
+  
+  if (redirectRulesFound !== 3) {
+    throw new Error('vercel.json deve ter os três redirects /blog→/#blog, /en/blog→/en#blog e /es/blog→/es#blog com permanent false');
+  }
+  
   let rewriteRulesFound = 0;
   const requiredRewrites = [
     { source: '/sobre', destination: '/about' },
@@ -302,6 +324,8 @@ function checkMiddlewareJs() {
 function checkSitemapXml() {
   const sitemapPath = path.join(process.cwd(), 'public', 'sitemap.xml');
   const content = readFile(sitemapPath);
+  const postsPath = path.join(process.cwd(), 'src', 'blog', 'posts.json');
+  const posts = JSON.parse(readFile(postsPath));
   
   const urls = [
     'https://www.wlfavelatour.com.br/',
@@ -315,6 +339,12 @@ function checkSitemapXml() {
     'https://www.wlfavelatour.com.br/privacy'
   ];
   
+  for (const post of posts) {
+    urls.push(`https://www.wlfavelatour.com.br${post.pt.path}`);
+    urls.push(`https://www.wlfavelatour.com.br${post.en.path}`);
+    urls.push(`https://www.wlfavelatour.com.br${post.es.path}`);
+  }
+  
   for (const url of urls) {
     if (!content.includes(`<loc>${url}</loc>`)) {
       throw new Error(`sitemap.xml deve conter a URL: ${url}`);
@@ -322,11 +352,45 @@ function checkSitemapXml() {
   }
   
   const locCount = (content.match(/<loc>/g) || []).length;
-  if (locCount !== 9) {
-    throw new Error(`sitemap.xml deve conter exatamente 9 páginas (atual: ${locCount})`);
+  if (locCount !== urls.length) {
+    throw new Error(`sitemap.xml deve conter exatamente ${urls.length} páginas (atual: ${locCount})`);
   }
   
   return true;
+}
+
+function checkBlogListings() {
+  const postsPath = path.join(process.cwd(), 'src', 'blog', 'posts.json');
+  const posts = JSON.parse(readFile(postsPath));
+  const llmsContent = readFile(path.join(process.cwd(), 'dist', 'llms.txt'));
+  const mainMarkdownFiles = {
+    pt: 'index.md',
+    en: 'en.md',
+    es: 'es.md'
+  };
+  let checks = 0;
+  
+  for (const post of posts) {
+    for (const language of ['pt', 'en', 'es']) {
+      const text = post[language];
+      const lastPart = text.path.split('/').pop();
+      const markdownUrl = `https://www.wlfavelatour.com.br/md/${lastPart}.md`;
+      
+      if (!llmsContent.includes(markdownUrl)) {
+        throw new Error(`dist/llms.txt deve conter o endereço: ${markdownUrl}`);
+      }
+      
+      const mainMarkdown = readFile(path.join(process.cwd(), 'dist', 'md', mainMarkdownFiles[language]));
+      const link = `[${text.title}](/md/${lastPart}.md)`;
+      if (!mainMarkdown.includes(link)) {
+        throw new Error(`dist/md/${mainMarkdownFiles[language]} deve conter o link: ${link}`);
+      }
+      
+      checks += 1;
+    }
+  }
+  
+  return checks;
 }
 
 function parseJsonLd(html) {
@@ -659,6 +723,9 @@ async function runChecks() {
       }
       checkCount += 1;
     }
+
+    // 11. Check blog listings in llms.txt and main markdown files
+    checkCount += checkBlogListings();
 
     const portugueseLabelPhrases = [
       "Trilha ao amanhecer",

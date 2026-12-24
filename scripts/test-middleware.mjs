@@ -7,6 +7,9 @@ import middleware, { config } from "../middleware.js";
 
 const diretorioAtual = path.dirname(fileURLToPath(import.meta.url));
 const raizProjeto = path.resolve(diretorioAtual, "..");
+const posts = JSON.parse(
+  await readFile(path.join(raizProjeto, "src", "blog", "posts.json"), "utf8"),
+);
 const fetchOriginal = globalThis.fetch;
 let verificacoes = 0;
 
@@ -17,6 +20,10 @@ function verificar(valorAtual, valorEsperado, mensagem) {
 
 async function lerMarkdown(nomeArquivo) {
   return readFile(path.join(raizProjeto, "public", "md", nomeArquivo), "utf8");
+}
+
+async function lerMarkdownDist(nomeArquivo) {
+  return readFile(path.join(raizProjeto, "dist", "md", nomeArquivo), "utf8");
 }
 
 async function requisitar(caminho, accept) {
@@ -31,10 +38,20 @@ async function requisitar(caminho, accept) {
 globalThis.fetch = async (entrada) => {
   const url = new URL(entrada);
   const caminhoRelativo = url.pathname.replace(/^\/md\//, "");
-  const caminhoArquivo = path.join(raizProjeto, "public", "md", caminhoRelativo);
+  const caminhoPublico = path.join(raizProjeto, "public", "md", caminhoRelativo);
 
   try {
-    return new Response(await readFile(caminhoArquivo, "utf8"), { status: 200 });
+    return new Response(await readFile(caminhoPublico, "utf8"), { status: 200 });
+  } catch (erro) {
+    if (erro?.code !== "ENOENT") {
+      throw erro;
+    }
+  }
+
+  const caminhoDist = path.join(raizProjeto, "dist", "md", caminhoRelativo);
+
+  try {
+    return new Response(await readFile(caminhoDist, "utf8"), { status: 200 });
   } catch (erro) {
     if (erro?.code === "ENOENT") {
       return new Response("", { status: 404 });
@@ -105,6 +122,24 @@ try {
     await lerMarkdown("tour-favela-rocinha.md"),
     "A rota /es/tour-favela-rocinha deve usar public/md/tour-favela-rocinha.md"
   );
+
+  for (const post of posts) {
+    for (const idioma of ["pt", "en", "es"]) {
+      const materia = post[idioma];
+      const ultimaParte = materia.path.split("/").pop();
+      const resposta = await requisitar(materia.path, "text/markdown");
+      verificar(
+        resposta.status,
+        200,
+        `A rota ${materia.path} deve responder com status 200`
+      );
+      verificar(
+        await resposta.text(),
+        await lerMarkdownDist(`${ultimaParte}.md`),
+        `A rota ${materia.path} deve usar dist/md/${ultimaParte}.md`
+      );
+    }
+  }
 
   const paginaInexistente = await requisitar("/nao-existe-123", "text/markdown");
   verificar(paginaInexistente.status, 404, "A rota inexistente deve responder com status 404");

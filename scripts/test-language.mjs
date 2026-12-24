@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { detectLanguage, saveLanguage } from "../src/language.js";
+import { detectLanguage, languageUrl, saveLanguage } from "../src/language.js";
 
 const googlebot =
   "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
@@ -400,6 +400,42 @@ verificar(
   globalThis.location.href,
   "https://www.wlfavelatour.com.br/en?utm_source=meta",
   "saveLanguage deve usar /en e manter os outros parâmetros"
+);
+
+verificarIdioma(
+  { endereco: `${enderecoPadrao}blog/rocinha-e-perigosa`, idioma: "en-US" },
+  "pt",
+  "O endereço /blog/rocinha-e-perigosa deve abrir em português"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}en/blog/is-rocinha-safe`, idioma: "pt-BR" },
+  "en",
+  "O endereço /en/blog/is-rocinha-safe deve abrir em inglês"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}es/blog/tasa-de-turismo-rio/`, idioma: "en-US" },
+  "es",
+  "O endereço /es/blog/tasa-de-turismo-rio/ com barra no fim deve abrir em espanhol"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}blog/rocinha-e-perigosa?lang=es`, idioma: "en-US" },
+  "es",
+  "Link lang=es deve vencer o endereço da matéria"
+);
+verificarIdioma(
+  { endereco: `${enderecoPadrao}blogueiro`, idioma: "en-US" },
+  "en",
+  "O endereço /blogueiro não deve valer como matéria em português"
+);
+
+prepararNavegador({
+  endereco: `${enderecoPadrao}blog/rocinha-e-perigosa?lang=es&utm_source=meta#post`,
+  idioma: "en-US",
+});
+verificar(
+  languageUrl("/es/blog/es-peligrosa-la-rocinha").href,
+  "https://www.wlfavelatour.com.br/es/blog/es-peligrosa-la-rocinha?utm_source=meta#post",
+  "languageUrl deve usar o endereço da matéria em espanhol, manter utm_source e o trecho após #"
 );
 
 console.log(`OK: ${verificacoes} verificações`);

@@ -25,6 +25,23 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "/#blog",
+      "permanent": false
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/en#blog",
+      "permanent": false
+    },
+    {
+      "source": "/es/blog",
+      "destination": "/es#blog",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/sobre",

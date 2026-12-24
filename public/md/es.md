@@ -48,6 +48,11 @@ Subida hasta la cima, vista panorámica, capoeira, vista desde la terraza, regis
 La reserva se confirma por WhatsApp +55 21 99555-0707, todos los días de 07:00 a 21:00. El
 tiempo habitual de respuesta es de 5 a 10 minutos.
 
+## Blog
+
+- [¿Es peligrosa la Rocinha? Cómo llegar y qué ver](/md/es-peligrosa-la-rocinha.md)
+- [Tasa de turismo en Río de Janeiro: cuánto es, quién paga y cuándo empieza](/md/tasa-de-turismo-rio.md)
+
 ## Otras páginas
 
 - [Cómo funciona el tour](/md/tour-favela-rocinha.md)

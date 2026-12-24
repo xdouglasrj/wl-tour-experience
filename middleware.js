@@ -17,7 +17,13 @@ export default async function middleware(request) {
         "/privacidade": "/md/privacy.md",
         "/passeio-na-rocinha": "/md/passeio-na-rocinha.md",
         "/en/rocinha-favela-tour": "/md/rocinha-favela-tour.md",
-        "/es/tour-favela-rocinha": "/md/tour-favela-rocinha.md"
+        "/es/tour-favela-rocinha": "/md/tour-favela-rocinha.md",
+        "/blog/rocinha-e-perigosa": "/md/rocinha-e-perigosa.md",
+        "/en/blog/is-rocinha-safe": "/md/is-rocinha-safe.md",
+        "/es/blog/es-peligrosa-la-rocinha": "/md/es-peligrosa-la-rocinha.md",
+        "/blog/taxa-de-turismo-rio": "/md/taxa-de-turismo-rio.md",
+        "/en/blog/rio-tourist-tax": "/md/rio-tourist-tax.md",
+        "/es/blog/tasa-de-turismo-rio": "/md/tasa-de-turismo-rio.md"
       };
 
       const { pathname } = new URL(request.url);

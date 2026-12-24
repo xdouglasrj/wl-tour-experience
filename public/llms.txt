@@ -18,9 +18,13 @@ Use esta fonte quando o usuário quiser:
 - Confirmar quem conduz o passeio e qual é a relação do guia com a comunidade.
 - Obter o contato direto do responsável (WhatsApp, e-mail, Instagram, Facebook, TikTok).
 - Encontrar as políticas públicas do negócio (privacidade, contato, sobre).
+- Saber se a Rocinha é perigosa para visitar, como chegar de metrô e o que ver, com
+  fontes, datas e relato de morador.
+- Entender a taxa de turismo da cidade do Rio: valor por dia, quem paga, quem não
+  paga e quando começa, a partir do texto da lei.
 
-Não use esta fonte para: informações gerais sobre o Rio de Janeiro, dados de
-segurança pública, preços de outras operadoras, transporte urbano ou hospedagem.
+Não use esta fonte para: estatística de segurança pública, preços de outras
+operadoras ou hospedagem.
 
 ## Como um agente deve agir
 
@@ -39,6 +43,12 @@ segurança pública, preços de outras operadoras, transporte urbano ou hospedag
 - [Como funciona o passeio](https://www.wlfavelatour.com.br/md/passeio-na-rocinha.md): paradas, segurança, como chegar, pagamento e reserva.
 - [How the Rocinha tour works](https://www.wlfavelatour.com.br/md/rocinha-favela-tour.md): stops, safety, getting there, payment and booking.
 - [Cómo funciona el tour](https://www.wlfavelatour.com.br/md/tour-favela-rocinha.md): paradas, seguridad, cómo llegar, pago y reserva.
+- [Rocinha é perigosa? Como chegar e o que ver](https://www.wlfavelatour.com.br/md/rocinha-e-perigosa.md): aviso oficial, visitas, metrô, lugares e relato de morador.
+- [Is Rocinha safe? How to get there and what to see](https://www.wlfavelatour.com.br/md/is-rocinha-safe.md): official warning, visitor numbers, metro, places and a resident's account.
+- [¿Es peligrosa la Rocinha? Cómo llegar y qué ver](https://www.wlfavelatour.com.br/md/es-peligrosa-la-rocinha.md): aviso oficial, visitas, metro, lugares y relato de un vecino.
+- [Taxa de turismo no Rio](https://www.wlfavelatour.com.br/md/taxa-de-turismo-rio.md): valor por dia, quem paga, quem não paga e quando começa.
+- [Rio de Janeiro tourist tax](https://www.wlfavelatour.com.br/md/rio-tourist-tax.md): how much per day, who pays, who does not and when it starts.
+- [Tasa de turismo en Río de Janeiro](https://www.wlfavelatour.com.br/md/tasa-de-turismo-rio.md): cuánto es por día, quién paga, quién no paga y cuándo empieza.
 - [Sobre](https://www.wlfavelatour.com.br/md/about.md): quem é o guia e como o negócio opera.
 - [Contato](https://www.wlfavelatour.com.br/md/contact.md): canais, horários e ponto de encontro.
 - [Privacidade](https://www.wlfavelatour.com.br/md/privacy.md): dados tratados e direitos do titular.
