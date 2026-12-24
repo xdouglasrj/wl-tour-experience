@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rocinha",
+    "date": "2026-12-24",
+    "image": "/img/11.jpeg",
+    "pt": {
+      "path": "/blog/rocinha-e-perigosa",
+      "title": "Rocinha é perigosa? Como chegar e o que ver",
+      "description": "Dá para visitar a Rocinha? Veja o aviso oficial, os números de visitas, como chegar de metrô e o que ver, com fontes, datas e relato de morador.",
+      "summary": "O aviso oficial, os números da prefeitura, o caminho de metrô e o que ver na Rocinha.",
+      "label": "Relato de morador e fontes oficiais"
+    },
+    "en": {
+      "path": "/en/blog/is-rocinha-safe",
+      "title": "Is Rocinha safe? How to get there and what to see",
+      "description": "Can you visit Rocinha? The official warning, visitor numbers, how to get there by metro and what to see, with sources, dates and a resident's account.",
+      "summary": "The official warning, the city's numbers, the metro route and what to see in Rocinha.",
+      "label": "Resident's account and official sources"
+    },
+    "es": {
+      "path": "/es/blog/es-peligrosa-la-rocinha",
+      "title": "¿Es peligrosa la Rocinha? Cómo llegar y qué ver",
+      "description": "¿Se puede visitar la Rocinha? El aviso oficial, los números de visitas, cómo llegar en metro y qué ver, con fuentes, fechas y relato de un vecino.",
+      "summary": "El aviso oficial, los números de la ciudad, el camino en metro y qué ver en la Rocinha.",
+      "label": "Relato de un vecino y fuentes oficiales"
+    }
+  },
+  {
+    "id": "taxa-de-turismo",
+    "date": "2026-12-24",
+    "image": "/img/13.jpeg",
+    "pt": {
+      "path": "/blog/taxa-de-turismo-rio",
+      "title": "Taxa de turismo no Rio: quanto é, quem paga e quando começa",
+      "description": "R$ 20 por dia para quem mora fora do Brasil e R$ 10 para quem mora em outro estado. Quem paga, quem não paga e a partir de quando, direto da lei.",
+      "summary": "Valor por dia, quem paga, quem não paga e a partir de quando.",
+      "label": "Notícia. Fonte: Diário Oficial do Rio, 23/12/2026"
+    },
+    "en": {
+      "path": "/en/blog/rio-tourist-tax",
+      "title": "Rio de Janeiro tourist tax: how much, who pays and when it starts",
+      "description": "R$ 20 a day if you live outside Brazil, R$ 10 if you live in another Brazilian state. Who pays, who does not and when it starts, straight from the law.",
+      "summary": "How much per day, who pays, who does not and when it starts.",
+      "label": "News. Source: Rio official gazette, December 23, 2026"
+    },
+    "es": {
+      "path": "/es/blog/tasa-de-turismo-rio",
+      "title": "Tasa de turismo en Río de Janeiro: cuánto es, quién paga y cuándo empieza",
+      "description": "R$ 20 por día si vives fuera de Brasil y R$ 10 si vives en otro estado. Quién paga, quién no paga y desde cuándo, directo del texto de la ley.",
+      "summary": "Cuánto es por día, quién paga, quién no paga y desde cuándo.",
+      "label": "Noticia. Fuente: Diario Oficial de Río, 23/12/2026"
+    }
+  }
+]
