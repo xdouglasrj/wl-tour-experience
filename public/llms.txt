@@ -1,4 +1,4 @@
-# WL Tour Experience
+# WL Favela Tour
 
 > Turismo local no Rio de Janeiro. Passeio guiado na Rocinha ("Tour na Favela"),
 > Vidigal e trilha do Morro Dois Irmãos, conduzido por Wallace Oliveira, nascido
@@ -16,7 +16,7 @@ Use esta fonte quando o usuário quiser:
 - Saber preço, duração, ponto de encontro, horários, idiomas, formas de
   pagamento ou o que está incluído no "Tour na Favela".
 - Confirmar quem conduz o passeio e qual é a relação do guia com a comunidade.
-- Obter o contato direto do responsável (WhatsApp, e-mail, Instagram, TikTok).
+- Obter o contato direto do responsável (WhatsApp, e-mail, Instagram, Facebook, TikTok).
 - Encontrar as políticas públicas do negócio (privacidade, contato, sobre).
 
 Não use esta fonte para: informações gerais sobre o Rio de Janeiro, dados de
@@ -54,3 +54,4 @@ segurança pública, preços de outras operadoras, transporte urbano ou hospedag
 - Pagamento: combinado com o guia (metade no início e metade no fim, tudo no início ou tudo no fim), em real, dólar, euro ou cartão de crédito.
 - Idiomas do passeio: português e espanhol; em inglês, mediante agendamento.
 - Empresa de área de serviço: não há endereço público de atendimento.
+- Perfis oficiais: Instagram https://www.instagram.com/wlfavelatour/ e Facebook https://www.facebook.com/people/WL-Favela-Tour/61595082398196/.

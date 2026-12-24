@@ -1,8 +1,8 @@
-# Política de Privacidade — WL Tour Experience
+# Política de Privacidade — WL Favela Tour
 
 Última atualização: 04/09/2026.
 
-Esta política explica quais dados a WL Tour Experience trata, por quê, por quanto
+Esta política explica quais dados a WL Favela Tour trata, por quê, por quanto
 tempo e como você pede acesso, correção ou exclusão. Ela vale para o site
 https://www.wlfavelatour.com.br/ e para o atendimento pelos canais oficiais.
 

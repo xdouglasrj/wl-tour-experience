@@ -1,4 +1,4 @@
-# Contato — WL Tour Experience
+# Contato — WL Favela Tour
 
 Toda reserva, dúvida e alteração de horário é tratada diretamente com Wallace
 Oliveira, o guia responsável pelo passeio. Não existe central de atendimento nem
@@ -11,11 +11,11 @@ intermediário: quem responde é quem conduz o tour.
 | WhatsApp | +55 21 99555-0707 — https://wa.me/5521995550707 | Canal principal de reserva; recebe mensagens e ligações |
 | E-mail | Wallacetoretto37@gmail.com | Também usado para pedidos de privacidade |
 | Instagram | https://www.instagram.com/wlfavelatour | Perfil oficial |
+| Facebook | https://www.facebook.com/people/WL-Favela-Tour/61595082398196/ | Página oficial |
 | TikTok | https://www.tiktok.com/@wl.rocinhaa | Perfil oficial |
 | Site | https://www.wlfavelatour.com.br/ | Domínio oficial |
 
-Qualquer perfil, número ou site fora desta lista não pertence à WL Tour
-Experience.
+Qualquer perfil, número ou site fora desta lista não pertence à WL Favela Tour.
 
 ## Horário de atendimento
 
@@ -28,7 +28,7 @@ Os passeios acontecem todos os dias, das 09:00 às 17:00.
 ## Ponto de encontro
 
 O encontro é na **saída C do metrô São Conrado**, no Rio de Janeiro - RJ. O
-passeio começa e termina no mesmo local. A WL Tour Experience é uma empresa de
+passeio começa e termina no mesmo local. A WL Favela Tour é uma empresa de
 área de serviço e atende a Rocinha, o Vidigal e São Conrado: não há loja, balcão
 ou endereço comercial aberto ao público.
 

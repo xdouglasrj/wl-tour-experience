@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>WL Tour Experience - Questionário Wallace</title>
+    <title>WL Favela Tour - Questionário Wallace</title>
     <style>
         :root {
             --primary-color: #000000;
@@ -206,7 +206,7 @@
 <body>
     <div class="container">
         <header>
-            <h1>WL Tour Experience</h1>
+            <h1>WL Favela Tour</h1>
             <p>Questionário para melhorar a presença no Google, Bing e sistemas de IA</p>
         </header>
         <div class="warning">
@@ -238,7 +238,7 @@
 ,
     {
         "num":  3,
-        "text":  "“WL Tour Experience” é o nome definitivo da marca?"
+        "text":  "“WL Favela Tour” é o nome definitivo da marca?"
     }
 ,
     {
@@ -338,7 +338,7 @@
 ,
     {
         "num":  23,
-        "text":  "A WL Tour participa de associação, cooperativa ou parceria profissional? Qual?"
+        "text":  "A WL Favela Tour participa de associação, cooperativa ou parceria profissional? Qual?"
     }
 ,
     {
@@ -353,7 +353,7 @@
 ,
     {
         "num":  26,
-        "text":  "A WL Tour atende brasileiros, estrangeiros ou ambos?"
+        "text":  "A WL Favela Tour atende brasileiros, estrangeiros ou ambos?"
     }
 ,
     {
@@ -383,7 +383,7 @@
 ,
     {
         "num":  32,
-        "text":  "A WL Tour busca o visitante no hotel, aeroporto ou outro local? Quais áreas e qual custo?"
+        "text":  "A WL Favela Tour busca o visitante no hotel, aeroporto ou outro local? Quais áreas e qual custo?"
     }
 ,
     {
@@ -623,7 +623,7 @@
 ,
     {
         "num":  80,
-        "text":  "A WL Tour pode usar fotos e vídeos do cliente em redes sociais e anúncios? Como a autorização será registrada?"
+        "text":  "A WL Favela Tour pode usar fotos e vídeos do cliente em redes sociais e anúncios? Como a autorização será registrada?"
     }
 ,
     {
@@ -638,7 +638,7 @@
 ,
     {
         "num":  83,
-        "text":  "A experiência é operada pela WL Tour ou por parceiro?"
+        "text":  "A experiência é operada pela WL Favela Tour ou por parceiro?"
     }
 ,
     {
@@ -708,17 +708,17 @@
 ,
     {
         "num":  97,
-        "text":  "Como a WL Tour seleciona e acompanha o parceiro?"
+        "text":  "Como a WL Favela Tour seleciona e acompanha o parceiro?"
     }
 ,
     {
         "num":  98,
-        "text":  "O cliente contrata e paga a WL Tour ou contrata diretamente o parceiro?"
+        "text":  "O cliente contrata e paga a WL Favela Tour ou contrata diretamente o parceiro?"
     }
 ,
     {
         "num":  99,
-        "text":  "Confirma que a WL Tour pode usar comercialmente as duas imagens atuais do hero no site e em anúncios?"
+        "text":  "Confirma que a WL Favela Tour pode usar comercialmente as duas imagens atuais do hero no site e em anúncios?"
     }
 ,
     {
@@ -763,7 +763,7 @@
 ,
     {
         "num":  108,
-        "text":  "A WL Tour já possui domínio? Se sim, qual e em qual empresa foi registrado?"
+        "text":  "A WL Favela Tour já possui domínio? Se sim, qual e em qual empresa foi registrado?"
     }
 ,
     {
@@ -1154,7 +1154,7 @@
             const dateString = date.toISOString().split('T')[0]; // YYYY-MM-DD
             const filename = `respostas-wl-tour-${dateString}.md`;
             
-            let markdown = `# WL Tour Experience\n`;
+            let markdown = `# WL Favela Tour\n`;
             markdown += `Data: ${dateString}\n`;
             markdown += `Total respondido: ${Object.keys(answers).length} de ${questions.length}\n\n`;
             
@@ -1228,7 +1228,7 @@
             const dateString = date.toISOString().split('T')[0]; // YYYY-MM-DD
             const filename = `respostas-wl-tour-${dateString}.md`;
             
-            let markdown = `# WL Tour Experience\n`;
+            let markdown = `# WL Favela Tour\n`;
             markdown += `Data: ${dateString}\n`;
             markdown += `Total respondido: ${Object.keys(answers).length} de ${questions.length}\n\n`;
             
@@ -1263,8 +1263,8 @@
                 if (navigator.canShare && navigator.canShare({files: [file]})) {
                     await navigator.share({
                         files: [file],
-                        title: 'Respostas do Questionário WL Tour Experience',
-                        text: 'Veja minhas respostas ao questionário da WL Tour Experience.'
+                        title: 'Respostas do Questionário WL Favela Tour',
+                        text: 'Veja minhas respostas ao questionário da WL Favela Tour.'
                     });
                     showStatus('Compartilhado com sucesso.', 'success');
                 } else {

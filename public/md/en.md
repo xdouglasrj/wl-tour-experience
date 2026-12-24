@@ -1,12 +1,13 @@
 # WL Favela Tour: guided tour of Rocinha, Rio de Janeiro
 
-WL Favela Tour, also known as WL Tour Experience, runs a guided tour of Rocinha and other
+WL Favela Tour runs a guided tour of Rocinha and other
 experiences in Rio de Janeiro. The guide is Wallace Oliveira, born and raised in Rocinha.
 
 - Website: https://www.wlfavelatour.com.br/en
 - WhatsApp: +55 21 99555-0707 — https://wa.me/5521995550707
 - Email: Wallacetoretto37@gmail.com
 - Instagram: https://www.instagram.com/wlfavelatour
+- Facebook: https://www.facebook.com/people/WL-Favela-Tour/61595082398196/
 - TikTok: https://www.tiktok.com/@wl.rocinhaa
 
 ## Rocinha Favela Tour

@@ -1,4 +1,4 @@
-# WL Tour Experience — Mais que um tour. Uma experiência.
+# WL Favela Tour — Mais que um tour. Uma experiência.
 
 Passeio guiado na Rocinha e experiências turísticas no Rio de Janeiro, conduzidos
 por Wallace Oliveira, nascido e criado na Rocinha.
@@ -7,6 +7,7 @@ por Wallace Oliveira, nascido e criado na Rocinha.
 - WhatsApp: +55 21 99555-0707 — https://wa.me/5521995550707
 - E-mail: Wallacetoretto37@gmail.com
 - Instagram: https://www.instagram.com/wlfavelatour
+- Facebook: https://www.facebook.com/people/WL-Favela-Tour/61595082398196/
 - TikTok: https://www.tiktok.com/@wl.rocinhaa
 
 ## Tour na Favela

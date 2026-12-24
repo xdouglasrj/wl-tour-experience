@@ -49,6 +49,7 @@ const mediaFiles = {
 const C = {
   whatsapp: "https://wa.me/5521995550707",
   instagram: "https://www.instagram.com/wlfavelatour/",
+  facebook: "https://www.facebook.com/people/WL-Favela-Tour/61595082398196/",
   phone: "tel:+5521995550707",
 };
 const revealDelays = ["60ms", "80ms", "90ms", "120ms", "180ms", "270ms"];
@@ -154,7 +155,7 @@ const copy = {
     explore: "Explorar o roteiro",
     manifest: "Conheça o Rio por dentro.\nViva a cidade de perto.",
     intro:
-      "A WL Tour Experience cria passeios turísticos para quem quer ir além do óbvio. Somos uma empresa de experiências no Rio de Janeiro, com destaque para a Rocinha, São Conrado e a Zona Sul. Os passeios reúnem aventura, cultura local e paisagens que ficam na memória.",
+      "A WL Favela Tour cria passeios turísticos para quem quer ir além do óbvio. Somos uma empresa de experiências no Rio de Janeiro, com destaque para a Rocinha, São Conrado e a Zona Sul. Os passeios reúnem aventura, cultura local e paisagens que ficam na memória.",
     benefitTitle: "Uma perspectiva que só quem vive aqui pode compartilhar.",
     storyKicker: "NÃO É SÓ UM PASSEIO",
     storyTitle: "É uma história\npara contar.",
@@ -169,11 +170,11 @@ const copy = {
     why: "Por que fazer o tour com a WL?",
     gallery: "Fotos dos nossos passeios pelo Rio.",
     testimonials: "Relatos de quem fez o passeio.",
-    follow: "Siga a WL Tour",
+    follow: "Siga a WL Favela Tour",
     followBody:
       "Quer ver mais experiências, bastidores e registros dos nossos passeios?",
     final: "Pronto para viver\nessa experiência?",
-    finalBody: "Fale com a WL Tour para consultar datas e disponibilidade.",
+    finalBody: "Fale com a WL Favela Tour para consultar datas e disponibilidade.",
   },
   en: {
     nav: ["Home", "Experience", "Itinerary", "More tours", "Instagram"],
@@ -187,7 +188,7 @@ const copy = {
     explore: "Explore the itinerary",
     manifest: "See Rio from the inside.\nExperience the city up close.",
     intro:
-      "WL Tour Experience offers tours for people who want to go beyond the usual sights. We focus on Rocinha, São Conrado and Rio's South Zone. Each tour brings together adventure, local culture and memorable views.",
+      "WL Favela Tour offers tours for people who want to go beyond the usual sights. We focus on Rocinha, São Conrado and Rio's South Zone. Each tour brings together adventure, local culture and memorable views.",
     benefitTitle: "A perspective only someone who lives here can share.",
     storyKicker: "NOT JUST A TOUR",
     storyTitle: "A story\nto tell.",
@@ -202,11 +203,11 @@ const copy = {
     why: "Why tour with WL?",
     gallery: "Photos from our tours around Rio.",
     testimonials: "Stories from people who took the tour.",
-    follow: "Follow WL Tour",
+    follow: "Follow WL Favela Tour",
     followBody:
       "Want to see more experiences, behind-the-scenes moments and photos from our tours?",
     final: "Ready to live\nthis experience?",
-    finalBody: "Contact WL Tour to check dates and availability.",
+    finalBody: "Contact WL Favela Tour to check dates and availability.",
   },
   es: {
     nav: ["Inicio", "Experiencia", "Itinerario", "Más paseos", "Instagram"],
@@ -220,7 +221,7 @@ const copy = {
     explore: "Explorar el itinerario",
     manifest: "Conoce Río desde dentro.\nVive la ciudad de cerca.",
     intro:
-      "WL Tour Experience ofrece recorridos para quienes quieren conocer algo más que los lugares habituales. Nos enfocamos en Rocinha, São Conrado y la Zona Sur de Río. Cada recorrido reúne aventura, cultura local y paisajes memorables.",
+      "WL Favela Tour ofrece recorridos para quienes quieren conocer algo más que los lugares habituales. Nos enfocamos en Rocinha, São Conrado y la Zona Sur de Río. Cada recorrido reúne aventura, cultura local y paisajes memorables.",
     benefitTitle: "Una perspectiva que solo quien vive aquí puede compartir.",
     storyKicker: "NO ES SOLO UN PASEO",
     storyTitle: "Una historia\npara contar.",
@@ -235,11 +236,11 @@ const copy = {
     why: "¿Por qué hacer el tour con WL?",
     gallery: "Fotos de nuestros recorridos por Río.",
     testimonials: "Historias de quienes hicieron el recorrido.",
-    follow: "Sigue a WL Tour",
+    follow: "Sigue a WL Favela Tour",
     followBody:
       "¿Quieres ver más experiencias, momentos detrás de escena y fotos de nuestros paseos?",
     final: "¿Listo para vivir\nesta experiencia?",
-    finalBody: "Habla con WL Tour para consultar fechas y disponibilidad.",
+    finalBody: "Habla con WL Favela Tour para consultar fechas y disponibilidad.",
   },
 };
 const route = [
@@ -288,7 +289,7 @@ const routeBody = [
   "Passagem pela quadra conhecida da região, com possibilidade de participar quando disponível.",
   "Conheça a Curva do S e ouça histórias e curiosidades sobre a região.",
   "Uma das ruas mais movimentadas e ligadas à vida cultural e aos eventos locais.",
-  "Ao final, conheça outras experiências disponíveis pela WL Tour.",
+  "Ao final, conheça outras experiências disponíveis pela WL Favela Tour.",
 ];
 const benefits = [
   ["Pilotos experientes", "Experiência acompanhada por quem conhece a região."],
@@ -335,9 +336,9 @@ const localized = {
     footerNote:
       "Passeios sujeitos a disponibilidade, condições climáticas, operacionais e regras aplicáveis.",
     footerCredit: "Desenvolvido e administrado por xDouglas",
-    aria: "Fale com a WL Tour pelo WhatsApp",
-    whatsappMessage: "Olá! Quero conhecer a WL Tour Experience e saber mais sobre os passeios.",
-    ariaInstagram: "Siga a WL Tour no Instagram",
+    aria: "Fale com a WL Favela Tour pelo WhatsApp",
+    whatsappMessage: "Olá! Quero conhecer a WL Favela Tour e saber mais sobre os passeios.",
+    ariaInstagram: "Siga a WL Favela Tour no Instagram",
     scan: "APONTE A CÂMERA PARA ABRIR O INSTAGRAM",
     menuLabel: "Abrir menu",
     openMediaLabel: "Abrir mídia",
@@ -349,8 +350,8 @@ const localized = {
       next: "Próxima mídia",
     },
     christAlt: "Cristo Redentor visto entre as montanhas do Rio de Janeiro",
-    qrAlt: "QR Code para seguir a WL Tour no Instagram",
-    testimonialAlt: "Print de depoimento de cliente da WL Tour",
+    qrAlt: "QR Code para seguir a WL Favela Tour no Instagram",
+    testimonialAlt: "Print de depoimento de cliente da WL Favela Tour",
     experiences: [
       "Trilha ao amanhecer",
       "Baile funk",
@@ -453,9 +454,9 @@ const localized = {
     footerNote:
       "Tours subject to availability, weather, operational conditions and applicable rules.",
     footerCredit: "Desenvolvido e administrado por xDouglas",
-    aria: "Talk to WL Tour on WhatsApp",
-    whatsappMessage: "Hi! I would like to get to know WL Tour Experience and learn more about the tours.",
-    ariaInstagram: "Follow WL Tour on Instagram",
+    aria: "Talk to WL Favela Tour on WhatsApp",
+    whatsappMessage: "Hi! I would like to get to know WL Favela Tour and learn more about the tours.",
+    ariaInstagram: "Follow WL Favela Tour on Instagram",
     scan: "SCAN THE QR CODE TO OPEN INSTAGRAM",
     menuLabel: "Open menu",
     openMediaLabel: "Open media",
@@ -467,8 +468,8 @@ const localized = {
       next: "Next media",
     },
     christAlt: "Christ the Redeemer seen between the mountains of Rio de Janeiro",
-    qrAlt: "QR code to follow WL Tour on Instagram",
-    testimonialAlt: "Screenshot of a WL Tour customer testimonial",
+    qrAlt: "QR code to follow WL Favela Tour on Instagram",
+    testimonialAlt: "Screenshot of a WL Favela Tour customer testimonial",
     experiences: [
       "Sunrise hike",
       "Baile funk",
@@ -582,9 +583,9 @@ const localized = {
     footerNote:
       "Paseos sujetos a disponibilidad, condiciones climáticas, operativas y reglas aplicables.",
     footerCredit: "Desenvolvido e administrado por xDouglas",
-    aria: "Habla con WL Tour por WhatsApp",
-    whatsappMessage: "¡Hola! Quiero conocer WL Tour Experience y saber más sobre los paseos.",
-    ariaInstagram: "Sigue a WL Tour en Instagram",
+    aria: "Habla con WL Favela Tour por WhatsApp",
+    whatsappMessage: "¡Hola! Quiero conocer WL Favela Tour y saber más sobre los paseos.",
+    ariaInstagram: "Sigue a WL Favela Tour en Instagram",
     scan: "ESCANEA EL CÓDIGO QR PARA ABRIR INSTAGRAM",
     menuLabel: "Abrir menú",
     openMediaLabel: "Abrir contenido",
@@ -596,8 +597,8 @@ const localized = {
       next: "Contenido siguiente",
     },
     christAlt: "Cristo Redentor visto entre las montañas de Río de Janeiro",
-    qrAlt: "Código QR para seguir a WL Tour en Instagram",
-    testimonialAlt: "Captura de un testimonio de cliente de WL Tour",
+    qrAlt: "Código QR para seguir a WL Favela Tour en Instagram",
+    testimonialAlt: "Captura de un testimonio de cliente de WL Favela Tour",
     experiences: [
       "Caminata al amanecer",
       "Baile funk",
@@ -965,9 +966,9 @@ function App({ initialLanguage = "pt" }) {
         <a className="brand" href="#top" data-testid="brand-home">
           <span className="brand-mark">WL</span>
           <span>
-            TOUR
+            FAVELA
             <br />
-            <b>EXPERIENCE</b>
+            <b>TOUR</b>
           </span>
         </a>
         <nav className={menu ? "nav nav-open" : "nav"}>
@@ -1208,7 +1209,7 @@ function App({ initialLanguage = "pt" }) {
                             "Pass by the local court, with the possibility to join when available.",
                             "Discover Curva do S and hear stories and curiosities about the area.",
                             "One of the busiest streets, connected to local culture and events.",
-                            "At the end, discover other WL Tour experiences.",
+                            "At the end, discover other WL Favela Tour experiences.",
                           ][i]
                         : [
                             "La aventura comienza con el traslado en mototaxi hasta la cima de Rocinha.",
@@ -1220,7 +1221,7 @@ function App({ initialLanguage = "pt" }) {
                             "Pasa por la cancha local, con posibilidad de participar cuando esté disponible.",
                             "Conoce la Curva do S y escucha historias y curiosidades de la zona.",
                             "Una calle muy transitada, ligada a la cultura y eventos locales.",
-                            "Al final, conoce otras experiencias disponibles de WL Tour.",
+                            "Al final, conoce otras experiencias disponibles de WL Favela Tour.",
                           ][i]}
                   </p>
                 </div>
@@ -1427,9 +1428,9 @@ function App({ initialLanguage = "pt" }) {
         <a className="brand" href="#top" data-testid="footer-brand">
           <span className="brand-mark">WL</span>
           <span>
-            TOUR
+            FAVELA
             <br />
-            <b>EXPERIENCE</b>
+            <b>TOUR</b>
           </span>
         </a>
         <p>
@@ -1445,7 +1446,16 @@ function App({ initialLanguage = "pt" }) {
             data-testid="footer-instagram-link"
             onClick={() => track("instagram_click", "footer")}
           >
-            @wlfavelatour
+            Instagram @wlfavelatour
+          </a>
+          <a
+            href={C.facebook}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="footer-facebook-link"
+            onClick={() => track("facebook_click", "footer")}
+          >
+            Facebook WL Favela Tour
           </a>
           <a
             href={whatsappLink}
@@ -1464,7 +1474,7 @@ function App({ initialLanguage = "pt" }) {
           </div>
           {l.footerNote}
           <br />
-          <span>© 2025 WL TOUR EXPERIENCE · RIO DE JANEIRO, BRASIL</span>
+          <span>© 2025 WL FAVELA TOUR · RIO DE JANEIRO, BRASIL</span>
           <br />
           <a
             href="https://www.xdouglas.com.br"

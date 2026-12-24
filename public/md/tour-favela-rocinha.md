@@ -5,7 +5,7 @@ Actualizado el 23 de diciembre de 2026 · [Português](/passeio-na-rocinha) ·
 
 ## Qué es el tour
 
-El tour de WL Favela Tour, también llamada WL Tour Experience, es una visita
+El tour de WL Favela Tour es una visita
 guiada a la Rocinha, en Río de Janeiro, de unas 2 horas. El recorrido se hace en
 mototaxi e incluye un espectáculo de capoeira y una azotea con vista para fotos.
 El guía es Wallace Oliveira, nacido y criado en la Rocinha.
@@ -99,7 +99,7 @@ Favela Tour.
 
 ## Cómo reservar
 
-1. Escribe a WL Favela Tour por [WhatsApp +55 21 99555-0707](https://wa.me/5521995550707?text=%C2%A1Hola!%20Quiero%20conocer%20WL%20Tour%20Experience%20y%20saber%20m%C3%A1s%20sobre%20los%20paseos.), todos los días, de 07:00 a 21:00.
+1. Escribe a WL Favela Tour por [WhatsApp +55 21 99555-0707](https://wa.me/5521995550707?text=%C2%A1Hola!%20Quiero%20conocer%20WL%20Favela%20Tour%20y%20saber%20m%C3%A1s%20sobre%20los%20paseos.), todos los días, de 07:00 a 21:00.
 2. Di qué día, cuántas personas y el idioma del grupo.
 3. Acuerda el horario, el formato (privado o compartido), el precio y el pago.
 4. Ese día, encuentra al guía en la salida C del metro São Conrado.

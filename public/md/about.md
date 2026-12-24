@@ -1,6 +1,6 @@
-# Sobre a WL Tour Experience
+# Sobre a WL Favela Tour
 
-A WL Tour Experience é uma operação de turismo local no Rio de Janeiro,
+A WL Favela Tour é uma operação de turismo local no Rio de Janeiro,
 conduzida por Wallace Oliveira, que nasceu e foi criado na Rocinha. O trabalho
 começou porque quem mora na comunidade conhece caminhos, pessoas e horários que
 não aparecem em roteiro montado de fora — e é essa diferença que o passeio
@@ -38,7 +38,7 @@ pessoas.
 
 ## Como a empresa opera
 
-A WL Tour Experience é uma empresa de área de serviço: não existe loja nem
+A WL Favela Tour é uma empresa de área de serviço: não existe loja nem
 endereço público de atendimento. O encontro acontece na saída C do metrô São
 Conrado, e o passeio termina no mesmo lugar. Toda a comunicação, o combinado de
 horário e a confirmação de reserva passam pelo WhatsApp +55 21 99555-0707,
