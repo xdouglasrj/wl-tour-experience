@@ -33,8 +33,9 @@ opcional e pago à parte.
 estável, porque andar de moto na chuva é perigoso e o drone não voa. Como nada é
 cobrado antes de o passeio começar, não há o que devolver.
 
-**Idade:** não há idade mínima, desde que a criança esteja acompanhada de
-responsável legal maior de 18 anos.
+**Idade:** a idade mínima é 10 anos, porque a subida é de moto táxi e a lei de
+trânsito não permite levar criança mais nova na moto. Dos 10 aos 17 anos, só com
+um responsável legal maior de 18 anos.
 
 ## Roteiro
 

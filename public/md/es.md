@@ -35,8 +35,9 @@ se paga aparte.
 estable, porque andar en moto bajo la lluvia es peligroso y el dron no vuela. Como no se
 cobra nada antes de que el paseo comience, no hay nada que devolver.
 
-**Edad:** no hay edad mínima, siempre que el niño esté acompañado por un responsable legal
-mayor de 18 años.
+**Edad:** la edad mínima es de 10 años, porque la subida es en mototaxi y la ley brasileña
+no permite llevar en moto a niños más pequeños. De 10 a 17 años, solo con un responsable
+legal mayor de 18 años.
 
 ## Recorrido
 

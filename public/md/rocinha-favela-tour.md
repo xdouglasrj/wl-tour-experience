@@ -1,6 +1,6 @@
 # Rocinha favela tour: how it works
 
-Updated on December 23, 2026 · [Português](/passeio-na-rocinha) ·
+Updated on December 27, 2026 · [Português](/passeio-na-rocinha) ·
 [Español](/es/tour-favela-rocinha)
 
 ## What the tour is
@@ -23,6 +23,7 @@ for photos. The guide is Wallace Oliveira, born and raised in Rocinha.
 | Languages | Portuguese and Spanish; English by prior arrangement |
 | Format | Private or shared |
 | Group size | Up to 30 people |
+| Minimum age | 10 years |
 | Payment | Arranged with the guide. Brazilian real, US dollar, euro or credit card |
 | Booking | WhatsApp +55 21 99555-0707, every day, from 7:00 to 21:00 |
 
@@ -80,9 +81,11 @@ on the Dois Irmãos hike. Tours in English are available by prior arrangement.
 ## Children, older people and rainy days
 
 The WL Favela Tour welcomes solo travellers, couples, families, older people
-and groups. There is no minimum age, as long as a child is with a legal
-guardian over 18. If someone in your group has reduced mobility, tell us on
-WhatsApp beforehand, because part of the way is by motorcycle.
+and groups. The minimum age is 10, because the ride to the top is by motorcycle
+taxi and Brazilian law does not allow younger children on motorcycles. Anyone
+aged 10 to 17 must come with a legal guardian over 18. If someone in your group
+has reduced mobility, tell us on WhatsApp beforehand, because part of the way is
+by motorcycle.
 
 On a very rainy day the tour is rescheduled to the next day with stable
 weather: riding a motorcycle in the rain is dangerous and the drone cannot fly.

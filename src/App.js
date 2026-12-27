@@ -425,7 +425,7 @@ const localized = {
       },
       {
         q: "Quem pode participar?",
-        a: "Pessoas sozinhas, casais, famílias, crianças, idosos e grupos privados. Não há idade mínima, desde que a criança esteja acompanhada de um responsável legal maior de 18 anos.",
+        a: "Pessoas sozinhas, casais, famílias, idosos e grupos privados. A idade mínima é 10 anos, porque a subida é de moto táxi e a lei de trânsito não permite levar criança mais nova na moto. Dos 10 aos 17 anos, só com um responsável legal maior de 18 anos.",
       },
       {
         q: "E se chover?",
@@ -554,7 +554,7 @@ const localized = {
       },
       {
         q: "Who can join the tour?",
-        a: "Solo travellers, couples, families, children, older people and private groups. There is no minimum age, as long as a child is accompanied by a legal guardian over 18.",
+        a: "Solo travellers, couples, families, older people and private groups. The minimum age is 10, because the ride to the top is by motorcycle taxi and Brazilian law does not allow younger children on motorcycles. Anyone aged 10 to 17 must come with a legal guardian over 18.",
       },
       {
         q: "What happens if it rains?",
@@ -689,7 +689,7 @@ const localized = {
       },
       {
         q: "¿Quién puede participar?",
-        a: "Personas solas, parejas, familias, niños, personas mayores y grupos privados. No hay edad mínima, siempre que el niño esté acompañado por un responsable legal mayor de 18 años.",
+        a: "Personas solas, parejas, familias, personas mayores y grupos privados. La edad mínima es de 10 años, porque la subida es en mototaxi y la ley brasileña no permite llevar en moto a niños más pequeños. De 10 a 17 años, solo con un responsable legal mayor de 18 años.",
       },
       {
         q: "¿Y si llueve?",

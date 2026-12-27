@@ -34,8 +34,9 @@ optional and charged separately.
 because riding a motorcycle in the rain is dangerous and the drone cannot fly. Since
 nothing is charged before the tour starts, there is nothing to refund.
 
-**Age:** there is no minimum age, as long as a child is accompanied by a legal guardian
-over 18.
+**Age:** the minimum age is 10, because the ride to the top is by motorcycle taxi and
+Brazilian law does not allow younger children on motorcycles. Anyone aged 10 to 17 must
+come with a legal guardian over 18.
 
 ## Route
 

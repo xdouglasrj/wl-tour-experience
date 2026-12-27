@@ -1,6 +1,6 @@
 # Passeio guiado na Rocinha: como funciona
 
-Atualizado em 23 de dezembro de 2026 · [English](/en/rocinha-favela-tour) ·
+Atualizado em 27 de dezembro de 2026 · [English](/en/rocinha-favela-tour) ·
 [Español](/es/tour-favela-rocinha)
 
 ## O que é o passeio
@@ -23,6 +23,7 @@ guia é Wallace Oliveira, nascido e criado na Rocinha.
 | Idiomas | Português e espanhol; em inglês, mediante agendamento |
 | Formato | Privado ou compartilhado |
 | Tamanho do grupo | Até 30 pessoas |
+| Idade mínima | 10 anos |
 | Pagamento | Combinado com o guia. Real, dólar, euro ou cartão de crédito |
 | Reserva | WhatsApp +55 21 99555-0707, todos os dias, das 07:00 às 21:00 |
 
@@ -77,10 +78,11 @@ O passeio em inglês é feito mediante agendamento.
 
 ## Crianças, idosos e dia de chuva
 
-A WL Favela Tour recebe pessoas sozinhas, casais, famílias, idosos e grupos.
-Não há idade mínima, desde que a criança esteja com um responsável legal maior
-de 18 anos. Se alguém do grupo tem mobilidade reduzida, avise antes pelo
-WhatsApp, porque parte do caminho é de moto.
+A WL Favela Tour recebe pessoas sozinhas, casais, famílias, idosos e grupos. A
+idade mínima é 10 anos, porque a subida é de moto táxi e a lei de trânsito não
+permite levar criança mais nova na moto. Dos 10 aos 17 anos, só com um
+responsável legal maior de 18 anos. Se alguém do grupo tem mobilidade reduzida,
+avise antes pelo WhatsApp, porque parte do caminho é de moto.
 
 Em dia de muita chuva, o passeio é remarcado para o próximo dia de tempo
 estável: andar de moto na chuva é perigoso e o drone não voa. Quem não puder

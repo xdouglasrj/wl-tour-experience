@@ -31,10 +31,10 @@ ou cartão de crédito.
 
 ## Quem é atendido
 
-Brasileiros e estrangeiros: pessoas sozinhas, casais, famílias com crianças,
-idosos e grupos privados. Não há idade mínima, desde que a criança esteja
-acompanhada de um responsável legal maior de 18 anos. O grupo é limitado a 30
-pessoas.
+Brasileiros e estrangeiros: pessoas sozinhas, casais, famílias, idosos e grupos
+privados. A idade mínima é 10 anos, porque a subida é de moto táxi e a lei de
+trânsito não permite levar criança mais nova na moto. Dos 10 aos 17 anos, só com
+um responsável legal maior de 18 anos. O grupo é limitado a 30 pessoas.
 
 ## Como a empresa opera
 
