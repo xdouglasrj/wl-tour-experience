@@ -31,7 +31,7 @@
           "@type": ["Organization", "TravelAgency", "LocalBusiness"],
           "@id": "https://www.wlfavelatour.com.br/#organizacao",
           "name": "WL Favela Tour",
-          "alternateName": ["WL Tour Experience", "WL Rocinha Tour", "Tour na Favela Rocinha"],
+          "alternateName": ["WL Rocinha Tour", "Tour na Favela Rocinha"],
           "url": "https://www.wlfavelatour.com.br/",
           "telephone": "+5521995550707",
           "image": "https://www.wlfavelatour.com.br/og-image.jpg",
@@ -91,14 +91,40 @@
               "url": "https://wa.me/5521995550707",
               "availableLanguage": ["Portuguese", "Spanish", "English"]
             }
-          ]
+          ],
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://wa.me/5521995550707",
+              "inLanguage": ["pt-BR", "en", "es"],
+              "actionPlatform": [
+                "https://schema.org/DesktopWebPlatform",
+                "https://schema.org/MobileWebPlatform"
+              ]
+            },
+            "result": { "@type": "Reservation" }
+          }
         },
         {
           "@type": "TouristTrip",
           "@id": "https://www.wlfavelatour.com.br/#passeio-rocinha",
           "inLanguage": ["pt-BR", "es", "en"],
           "duration": "PT2H",
-          "provider": { "@id": "https://www.wlfavelatour.com.br/#organizacao" }
+          "provider": { "@id": "https://www.wlfavelatour.com.br/#organizacao" },
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://wa.me/5521995550707",
+              "inLanguage": ["pt-BR", "en", "es"],
+              "actionPlatform": [
+                "https://schema.org/DesktopWebPlatform",
+                "https://schema.org/MobileWebPlatform"
+              ]
+            },
+            "result": { "@type": "Reservation" }
+          }
         },
         {
           "@type": "WebSite",
@@ -119,7 +145,14 @@
             "name": "Rocinha, Rio de Janeiro, RJ, Brasil"
           },
           "worksFor": { "@id": "https://www.wlfavelatour.com.br/#organizacao" },
-          "url": "https://www.wlfavelatour.com.br/"
+          "url": "https://www.wlfavelatour.com.br/",
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Cadastur",
+            "credentialCategory": "Registro de guia de turismo",
+            "identifier": "19.708700.21-2",
+            "recognizedBy": { "@type": "GovernmentOrganization", "name": "Ministério do Turismo do Brasil" }
+          }
         }
       ]
     }

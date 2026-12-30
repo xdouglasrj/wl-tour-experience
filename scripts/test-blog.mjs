@@ -43,6 +43,16 @@ verificar(
   "Título ## deve virar h3",
 );
 verificar(
+  markdownToHtml("## Texto", "h2"),
+  "<h2>Texto</h2>",
+  "Título ## com headingTag h2 deve virar h2",
+);
+verificar(
+  markdownToHtml("> ## Dentro", "h2"),
+  '<blockquote class="resident"><h2>Dentro</h2></blockquote>',
+  "Título ## dentro de citação deve usar o mesmo headingTag",
+);
+verificar(
   markdownToHtml("- um\n- dois"),
   "<ul><li>um</li><li>dois</li></ul>",
   "Lista com hífen deve virar ul",
@@ -56,6 +66,11 @@ verificar(
   markdownToHtml("| A | B |\n|---|---|\n| 1 | 2 |"),
   '<div class="post-table"><table><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>',
   "Tabela deve virar tabela com thead e tbody",
+);
+verificar(
+  markdownToHtml("| | |\n| --- | --- |\n| Duração | 2 horas |\n| Preço | WhatsApp |"),
+  '<div class="post-table"><table><tbody><tr><th scope="row">Duração</th><td>2 horas</td></tr><tr><th scope="row">Preço</th><td>WhatsApp</td></tr></tbody></table></div>',
+  "Tabela com cabeçalho vazio deve sair sem thead e com th scope=row",
 );
 verificar(
   markdownToHtml('![alt](/img/x.jpeg "800x600")'),
@@ -233,6 +248,11 @@ for (const post of posts) {
       blogPostingNode?.datePublished,
       post.date,
       `${filePath} deve ter BlogPosting com datePublished igual à data`,
+    );
+    verificar(
+      blogPostingNode?.dateModified,
+      post.updated ?? post.date,
+      `${filePath} deve ter BlogPosting com dateModified igual a updated ou date`,
     );
     verificar(
       jsonLd["@graph"].some((node) => node["@type"] === "FAQPage"),

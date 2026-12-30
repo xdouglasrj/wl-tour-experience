@@ -321,7 +321,7 @@ function checkMiddlewareJs() {
   return true;
 }
 
-function checkSitemapXml() {
+function checkSitemapXml(tourPaths) {
   const sitemapPath = path.join(process.cwd(), 'public', 'sitemap.xml');
   const content = readFile(sitemapPath);
   const postsPath = path.join(process.cwd(), 'src', 'blog', 'posts.json');
@@ -331,9 +331,7 @@ function checkSitemapXml() {
     'https://www.wlfavelatour.com.br/',
     'https://www.wlfavelatour.com.br/en',
     'https://www.wlfavelatour.com.br/es',
-    'https://www.wlfavelatour.com.br/passeio-na-rocinha',
-    'https://www.wlfavelatour.com.br/en/rocinha-favela-tour',
-    'https://www.wlfavelatour.com.br/es/tour-favela-rocinha',
+    ...tourPaths.map(tourPath => `https://www.wlfavelatour.com.br${tourPath}`),
     'https://www.wlfavelatour.com.br/about',
     'https://www.wlfavelatour.com.br/contact',
     'https://www.wlfavelatour.com.br/privacy'
@@ -506,10 +504,24 @@ async function runChecks() {
       checkCount++;
     }
     
+    const seoUrl = pathToFileURL(path.join(process.cwd(), 'src', 'seo.js')).href;
+    const { pages, siteUrl } = await import(seoUrl);
+    const tourUrl = pathToFileURL(path.join(process.cwd(), 'src', 'tour.js')).href;
+    const { tourPages } = await import(tourUrl);
+
     // Check md files
     const mdPath = path.join(distPath, 'md');
     checkFileExists(mdPath);
-    const requiredMdFiles = ['index.md', 'en.md', 'es.md', 'about.md', 'contact.md', 'privacy.md', '404.md', 'passeio-na-rocinha.md', 'rocinha-favela-tour.md', 'tour-favela-rocinha.md'];
+    const requiredMdFiles = [
+      'index.md',
+      'en.md',
+      'es.md',
+      'about.md',
+      'contact.md',
+      'privacy.md',
+      '404.md',
+      ...tourPages.map(page => path.basename(page.markdown))
+    ];
     for (const file of requiredMdFiles) {
       checkFileExists(path.join(mdPath, file));
       checkCount++;
@@ -570,12 +582,10 @@ async function runChecks() {
     checkCount += 1; // This check covers multiple assertions
     
     // 9. Check sitemap.xml
-    checkSitemapXml();
+    checkSitemapXml(tourPages.map(page => page.path));
     checkCount += 1; // This check covers multiple assertions
 
     // 10. Check each language page in dist/
-    const seoUrl = pathToFileURL(path.join(process.cwd(), 'src', 'seo.js')).href;
-    const { pages, siteUrl } = await import(seoUrl);
     const expectedAlternates = {
       'pt-BR': `${siteUrl}${pages.pt.path}`,
       en: `${siteUrl}${pages.en.path}`,
@@ -646,46 +656,28 @@ async function runChecks() {
       }
     }
 
-    const tourPages = [
-      {
-        file: 'passeio-na-rocinha.html',
-        path: '/passeio-na-rocinha',
-        htmlLang: 'pt-BR',
-        markdown: '/md/passeio-na-rocinha.md'
-      },
-      {
-        file: 'en/rocinha-favela-tour.html',
-        path: '/en/rocinha-favela-tour',
-        htmlLang: 'en',
-        markdown: '/md/rocinha-favela-tour.md'
-      },
-      {
-        file: 'es/tour-favela-rocinha.html',
-        path: '/es/tour-favela-rocinha',
-        htmlLang: 'es',
-        markdown: '/md/tour-favela-rocinha.md'
-      }
-    ];
+    const enTourPage = tourPages.find(page => page.htmlLang === 'en');
     const expectedTourAlternates = {
-      'pt-BR': `${siteUrl}/passeio-na-rocinha`,
-      en: `${siteUrl}/en/rocinha-favela-tour`,
-      es: `${siteUrl}/es/tour-favela-rocinha`,
-      'x-default': `${siteUrl}/en/rocinha-favela-tour`
+      'x-default': `${siteUrl}${enTourPage.path}`
     };
+    for (const page of tourPages) {
+      expectedTourAlternates[page.htmlLang] = `${siteUrl}${page.path}`;
+    }
 
     for (const page of tourPages) {
+      const pageFile = `${page.path.replace(/^\//, '')}.html`;
       const pageUrl = `${siteUrl}${page.path}`;
-      const html = readFile(path.join(distPath, page.file));
+      const html = readFile(path.join(distPath, pageFile));
 
       const htmlLang = checkHtmlLang(html);
       if (htmlLang !== page.htmlLang) {
-        throw new Error(`${page.file} deve ter html lang=${page.htmlLang} (atual: ${htmlLang})`);
+        throw new Error(`${pageFile} deve ter html lang=${page.htmlLang} (atual: ${htmlLang})`);
       }
       checkCount += 1;
 
       const canonical = checkCanonical(html);
       if (canonical !== pageUrl) {
-        throw new Error(`${page.file} deve ter canonical ${pageUrl} (atual: ${canonical})`);
+        throw new Error(`${pageFile} deve ter canonical ${pageUrl} (atual: ${canonical})`);
       }
       checkCount += 1;
 
@@ -694,23 +686,32 @@ async function runChecks() {
 
       const jsonLdMatch = html.match(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
       if (!jsonLdMatch) {
-        throw new Error(`${page.file} deve conter JSON-LD`);
+        throw new Error(`${pageFile} deve conter JSON-LD`);
       }
       let jsonLd;
       try {
         jsonLd = JSON.parse(jsonLdMatch[1]);
       } catch (e) {
-        throw new Error(`${page.file} JSON-LD inválido: ${e.message}`);
+        throw new Error(`${pageFile} JSON-LD inválido: ${e.message}`);
       }
       if (jsonLd['@type'] !== 'WebPage' || !jsonLd.mainEntity || jsonLd.mainEntity['@type'] !== 'TouristTrip') {
-        throw new Error(`${page.file} deve ter WebPage com mainEntity TouristTrip`);
+        throw new Error(`${pageFile} deve ter WebPage com mainEntity TouristTrip`);
+      }
+      if (!jsonLd.mainEntity.potentialAction || jsonLd.mainEntity.potentialAction['@type'] !== 'ReserveAction') {
+        throw new Error(`${pageFile} deve ter TouristTrip com ReserveAction`);
       }
       checkNoPricing(jsonLd);
       checkCount += 1;
 
+      const h1Count = (html.match(/<h1\b/gi) || []).length;
+      if (h1Count !== 1) {
+        throw new Error(`${pageFile} deve ter um só h1 (atual: ${h1Count})`);
+      }
+      checkCount += 1;
+
       const h2Count = (html.match(/<h2\b/gi) || []).length;
-      if (h2Count !== 10) {
-        throw new Error(`${page.file} deve ter 10 h2 (atual: ${h2Count})`);
+      if (h2Count !== 11) {
+        throw new Error(`${pageFile} deve ter 11 h2 (atual: ${h2Count})`);
       }
       checkCount += 1;
 
@@ -719,10 +720,61 @@ async function runChecks() {
 
       const markdownHref = checkAlternateMarkdown(html);
       if (markdownHref !== `${siteUrl}${page.markdown}`) {
-        throw new Error(`${page.file} deve ter alternate markdown ${siteUrl}${page.markdown} (atual: ${markdownHref})`);
+        throw new Error(`${pageFile} deve ter alternate markdown ${siteUrl}${page.markdown} (atual: ${markdownHref})`);
+      }
+      checkCount += 1;
+
+      const bookButtons = html.match(/<a\b[^>]*class=["']botao["'][^>]*>/gi) || [];
+      if (bookButtons.length !== 1) {
+        throw new Error(`${pageFile} deve ter um único a.botao (atual: ${bookButtons.length})`);
+      }
+      const buttonHrefMatch = bookButtons[0].match(/href=["']([^"']*)["']/i);
+      if (!buttonHrefMatch || !buttonHrefMatch[1].startsWith('https://wa.me/5521995550707?text=')) {
+        throw new Error(`${pageFile} deve ter a.botao com link https://wa.me/5521995550707?text=`);
+      }
+      checkCount += 1;
+
+      const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+      if (!mainMatch) {
+        throw new Error(`${pageFile} deve conter <main>`);
+      }
+      if (mainMatch[1].includes('**') || mainMatch[1].includes('](')) {
+        throw new Error(`${pageFile} não deve conter ** nem ]( em <main>`);
       }
       checkCount += 1;
     }
+
+    const llmsFullPath = path.join(distPath, 'llms-full.txt');
+    checkFileExists(llmsFullPath);
+    checkCount += 1;
+    const llmsFullContent = readFile(llmsFullPath);
+    for (const page of tourPages) {
+      const mdContent = readFile(path.join(mdPath, path.basename(page.markdown)));
+      const firstLine = mdContent.split(/\r?\n/)[0].replace(/^#\s*/, '').trim();
+      if (!llmsFullContent.includes(firstLine)) {
+        throw new Error(`dist/llms-full.txt deve conter o título: ${firstLine}`);
+      }
+      checkCount += 1;
+    }
+
+    const indexJsonLd = parseJsonLd(indexHtml);
+    const orgNode = indexJsonLd['@graph'].find(n => Array.isArray(n['@type']) ? n['@type'].includes('Organization') : n['@type'] === 'Organization');
+    if (Array.isArray(orgNode?.alternateName) && orgNode.alternateName.includes('WL Tour Experience')) {
+      throw new Error('Organization.alternateName não deve conter WL Tour Experience');
+    }
+    checkCount += 1;
+
+    const personNode = findGraphNode(indexJsonLd, 'https://www.wlfavelatour.com.br/#wallace');
+    if (personNode?.hasCredential?.identifier !== '19.708700.21-2') {
+      throw new Error('Person #wallace deve ter hasCredential.identifier igual a 19.708700.21-2');
+    }
+    checkCount += 1;
+
+    const tripNode = findGraphNode(indexJsonLd, 'https://www.wlfavelatour.com.br/#passeio-rocinha');
+    if (tripNode?.potentialAction?.['@type'] !== 'ReserveAction') {
+      throw new Error('TouristTrip deve ter potentialAction do tipo ReserveAction');
+    }
+    checkCount += 1;
 
     // 11. Check blog listings in llms.txt and main markdown files
     checkCount += checkBlogListings();

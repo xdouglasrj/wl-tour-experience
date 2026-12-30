@@ -14,7 +14,7 @@ function escapeAttribute(value) {
 function inline(value) {
   return escapeText(value)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+    .replace(/\[([^\]]+)\]\(((?:\([^)]*\)|[^()])+)\)/g, (_, label, href) => {
       const external = href.startsWith("http");
       const target = external ? ' target="_blank" rel="noreferrer"' : "";
       return `<a href="${href.replace(/"/g, "&quot;")}"${target}>${label}</a>`;
@@ -31,6 +31,22 @@ function convertTable(lines) {
       .map((cell) => cell.trim());
   const header = cells(lines[0]);
   const rows = lines.slice(2).map(cells);
+  if (header.every((cell) => cell === "")) {
+    const body = rows
+      .map((row) => {
+        const cols = row
+          .map((cell, index) => {
+            if (index === 0) {
+              return `<th scope="row">${inline(cell)}</th>`;
+            }
+            return `<td>${inline(cell)}</td>`;
+          })
+          .join("");
+        return `<tr>${cols}</tr>`;
+      })
+      .join("");
+    return `<div class="post-table"><table><tbody>${body}</tbody></table></div>`;
+  }
   const head = header
     .map((cell) => `<th scope="col">${inline(cell)}</th>`)
     .join("");
@@ -40,16 +56,16 @@ function convertTable(lines) {
   return `<div class="post-table"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
-function convertBlock(block) {
+function convertBlock(block, headingTag) {
   const lines = block.split("\n");
 
   if (lines.every((line) => line.startsWith(">"))) {
     const inner = lines.map((line) => line.replace(/^> ?/, "")).join("\n");
-    return `<blockquote class="resident">${markdownToHtml(inner)}</blockquote>`;
+    return `<blockquote class="resident">${markdownToHtml(inner, headingTag)}</blockquote>`;
   }
 
   if (lines.length === 1 && lines[0].startsWith("## ")) {
-    return `<h3>${inline(lines[0].slice(3))}</h3>`;
+    return `<${headingTag}>${inline(lines[0].slice(3))}</${headingTag}>`;
   }
 
   if (lines.every((line) => line.startsWith("- "))) {
@@ -82,11 +98,11 @@ function convertBlock(block) {
   return `<p${className}>${inline(text)}</p>`;
 }
 
-export function markdownToHtml(markdown) {
+export function markdownToHtml(markdown, headingTag = "h3") {
   const normalized = String(markdown).replace(/\r\n/g, "\n");
   const blocks = normalized
     .split(/\n\s*\n/)
     .map((block) => block.trim())
     .filter(Boolean);
-  return blocks.map(convertBlock).join("\n");
+  return blocks.map((block) => convertBlock(block, headingTag)).join("\n");
 }

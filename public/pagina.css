@@ -126,3 +126,52 @@ table th {
     overflow-wrap: anywhere;
   }
 }
+
+.post-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table th[scope="row"] {
+  width: 34%;
+}
+
+main img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 12px;
+  margin: 24px 0;
+}
+
+blockquote {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent-color);
+  background-color: var(--surface-color);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 14px 22px;
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botao:hover,
+.botao:focus-visible {
+  background-color: #f5b52a;
+}

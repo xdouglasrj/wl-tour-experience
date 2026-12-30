@@ -123,6 +123,30 @@ try {
     "A rota /es/tour-favela-rocinha deve usar public/md/tour-favela-rocinha.md"
   );
 
+  const paginaPasseioEmFrances = await requisitar("/fr/visite-favela-rocinha", "text/markdown");
+  verificar(paginaPasseioEmFrances.status, 200, "A rota /fr/visite-favela-rocinha deve responder com status 200");
+  verificar(
+    await paginaPasseioEmFrances.text(),
+    await lerMarkdown("visite-favela-rocinha.md"),
+    "A rota /fr/visite-favela-rocinha deve usar public/md/visite-favela-rocinha.md"
+  );
+
+  const paginaPasseioEmAlemao = await requisitar("/de/favela-tour-rocinha", "text/markdown");
+  verificar(paginaPasseioEmAlemao.status, 200, "A rota /de/favela-tour-rocinha deve responder com status 200");
+  verificar(
+    await paginaPasseioEmAlemao.text(),
+    await lerMarkdown("favela-tour-rocinha.md"),
+    "A rota /de/favela-tour-rocinha deve usar public/md/favela-tour-rocinha.md"
+  );
+
+  const paginaPasseioEmItaliano = await requisitar("/it/tour-guidato-favela-rocinha", "text/markdown");
+  verificar(paginaPasseioEmItaliano.status, 200, "A rota /it/tour-guidato-favela-rocinha deve responder com status 200");
+  verificar(
+    await paginaPasseioEmItaliano.text(),
+    await lerMarkdown("tour-guidato-favela-rocinha.md"),
+    "A rota /it/tour-guidato-favela-rocinha deve usar public/md/tour-guidato-favela-rocinha.md"
+  );
+
   for (const post of posts) {
     for (const idioma of ["pt", "en", "es"]) {
       const materia = post[idioma];

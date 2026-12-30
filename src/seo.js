@@ -3,6 +3,7 @@ export const siteUrl = "https://www.wlfavelatour.com.br";
 export const pages = {
   pt: {
     path: "/",
+    updated: "2026-12-30",
     file: "index.html",
     htmlLang: "pt-BR",
     locale: "pt_BR",
@@ -20,6 +21,7 @@ export const pages = {
   },
   en: {
     path: "/en",
+    updated: "2026-12-30",
     file: "en.html",
     htmlLang: "en",
     locale: "en_US",
@@ -37,6 +39,7 @@ export const pages = {
   },
   es: {
     path: "/es",
+    updated: "2026-12-30",
     file: "es.html",
     htmlLang: "es",
     locale: "es_ES",
