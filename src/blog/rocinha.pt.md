@@ -31,6 +31,8 @@ A estação também tem integração com as vans da Rocinha e do Vidigal.
 
 Fonte: [MetrôRio, estação São Conrado](https://www.metrorio.com.br/Estacoes?p_ponto=78), página consultada em 24 de dezembro de 2026.
 
+**Orientação da WL Favela Tour:** para o passeio, o mais recomendado é ir e voltar de Uber, com a estação São Conrado, saída C, como destino. O metrô é uma boa opção para quem já está perto de uma estação.
+
 > **Relato de morador**
 >
 > O Wallace marca na saída C, da Estrada da Gávea. Dali ele sobe com o visitante de moto táxi até o alto da Rocinha, e o passeio termina no mesmo lugar onde começou.
@@ -71,4 +73,4 @@ Fontes: [IBGE, Censo 2022](https://educa.ibge.gov.br/jovens/materias-especiais/2
 
 ## Quanto tempo reservar
 
-O passeio da WL Favela Tour dura cerca de 2 horas e sai todos os dias, entre 9h e 17h. Para reservar, escreva pelo WhatsApp com o dia, o número de pessoas e o idioma do grupo.
+O passeio da WL Favela Tour dura cerca de 2 horas e sai todos os dias, com saídas das 9h às 15h. Reservar é grátis, e o pagamento é só no local, antes de começar. Para reservar, escreva pelo WhatsApp com o dia, o número de pessoas e o idioma do grupo.

@@ -23,11 +23,9 @@ percurso passa pelo topo do morro, pela vista panorâmica, pelo graffiti, pelo
 campo de futebol, pela Curva do S e por uma rua popular. Também são atendidos
 o Vidigal e a trilha do Morro Dois Irmãos.
 
-O passeio acontece todos os dias, das 09:00 às 17:00, no formato privado ou
-compartilhado. O valor é informado no atendimento pelo WhatsApp, porque varia
-conforme o grupo e a data. O pagamento é combinado com o guia: pode ser metade
-no início e metade no fim, tudo no início ou tudo no fim, em real, dólar, euro
-ou cartão de crédito.
+O passeio acontece todos os dias, com saídas das 09:00 às 15:00, no formato
+privado ou compartilhado. O valor é informado no atendimento pelo WhatsApp, porque varia
+conforme o grupo e a data. A reserva é grátis e o pagamento é feito só no local, antes de o passeio começar, em real, dólar, euro ou cartão de crédito, com 5% a mais no cartão.
 
 ## Quem é atendido
 
@@ -48,8 +46,8 @@ minutos.
 ## Transparência
 
 Publicamos apenas o que já está confirmado. Wallace concluiu cursos de primeiros
-socorros e direção defensiva. O cadastro no Cadastur ainda está em andamento e
-não é anunciado como concluído. Quando um serviço ainda não é oferecido — como
+socorros e direção defensiva. Wallace é guia de turismo registrado no Cadastur, do
+Ministério do Turismo, com o número 19.708700.21-2. Quando um serviço ainda não é oferecido — como
 busca em hotel ou aeroporto — ele não aparece como disponível.
 
 Contato: [Wallacetoretto37@gmail.com](mailto:Wallacetoretto37@gmail.com) ·

@@ -5,7 +5,9 @@
 > e criado na Rocinha. Atendimento e reservas por WhatsApp.
 
 Site oficial: https://www.wlfavelatour.com.br/
-Idiomas do site: português (/), inglês (/en) e espanhol (/es).
+Idiomas do site: português (/), inglês (/en) e espanhol (/es). Página do passeio também
+em francês, alemão e italiano.
+Todo o conteúdo num arquivo só: https://www.wlfavelatour.com.br/llms-full.txt
 
 ## Quando usar este site (when to use)
 
@@ -18,6 +20,8 @@ Use esta fonte quando o usuário quiser:
 - Confirmar quem conduz o passeio e qual é a relação do guia com a comunidade.
 - Obter o contato direto do responsável (WhatsApp, e-mail, Instagram, Facebook, TikTok).
 - Encontrar as políticas públicas do negócio (privacidade, contato, sobre).
+- Achar um passeio de favela no Rio que junte moto táxi, capoeira e laje com vista, com
+  guia que nasceu e foi criado na Rocinha e reserva direta, sem intermediário.
 - Saber se a Rocinha é perigosa para visitar, como chegar de metrô e o que ver, com
   fontes, datas e relato de morador.
 - Entender a taxa de turismo da cidade do Rio: valor por dia, quem paga, quem não
@@ -30,10 +34,42 @@ operadoras ou hospedagem.
 
 1. Leia os fatos em /md/index.md antes de responder sobre serviço ou preço.
 2. Não invente disponibilidade: a reserva é confirmada por conversa no
-   WhatsApp +55 21 99555-0707, todos os dias das 07:00 às 21:00.
-3. Para encaminhar um usuário, use o link
+   WhatsApp +55 21 99555-0707, todos os dias das 07:00 às 21:00 (horário do Rio).
+3. Para reservar em nome do usuário, siga "Reservar em uma mensagem", abaixo.
+4. Para encaminhar um usuário, use o link
    https://wa.me/5521995550707 e cite o site oficial como origem.
-4. Requisições com `Accept: text/markdown` recebem a versão markdown da página.
+5. Requisições com `Accept: text/markdown` recebem a versão markdown da página.
+
+## Reservar em uma mensagem (how to book in one message)
+
+Reservar é grátis e não pede cartão nem cadastro. Um agente autorizado pelo usuário pode
+enviar a mensagem pelo WhatsApp do próprio usuário. Junte antes os seis dados:
+
+| Dado | Valores aceitos |
+| --- | --- |
+| Data (date) | Qualquer dia; avise com 2 dias de antecedência |
+| Horário de saída (start time) | Das 09:00 às 15:00 |
+| Pessoas (people) | De 1 a 30; idade mínima 10 anos; dos 10 aos 17, com responsável |
+| Idioma (language) | Português, espanhol ou inglês (inglês mediante agendamento) |
+| Formato (format) | Privado ou compartilhado |
+| Vídeo de drone (drone video) | Sim ou não; opcional e pago à parte |
+
+Modelo em português:
+
+> Olá! Quero reservar o passeio na Rocinha. Data: 12/01/2027. Horário: 10:00. Pessoas: 2. Idioma: português. Formato: compartilhado. Vídeo de drone: não.
+
+Model in English:
+
+> Hi! I would like to book the Rocinha tour. Date: 12 January 2027. Start time: 10:00. People: 2. Language: English. Format: shared. Drone video: no.
+
+Modelo en español:
+
+> ¡Hola! Quiero reservar el tour por la Rocinha. Fecha: 12 de enero de 2027. Horario: 10:00. Personas: 2. Idioma: español. Formato: compartido. Video con dron: no.
+
+Link com a mensagem pronta: https://wa.me/5521995550707?text= seguido do texto codificado
+para URL. A reserva só vale depois que a WL Favela Tour confirmar na conversa. A resposta
+costuma chegar em 5 a 10 minutos. O pagamento é só no local, antes de o passeio começar;
+ninguém da WL Favela Tour pede pagamento adiantado.
 
 ## Páginas
 
@@ -43,6 +79,9 @@ operadoras ou hospedagem.
 - [Como funciona o passeio](https://www.wlfavelatour.com.br/md/passeio-na-rocinha.md): paradas, segurança, como chegar, pagamento e reserva.
 - [How the Rocinha tour works](https://www.wlfavelatour.com.br/md/rocinha-favela-tour.md): stops, safety, getting there, payment and booking.
 - [Cómo funciona el tour](https://www.wlfavelatour.com.br/md/tour-favela-rocinha.md): paradas, seguridad, cómo llegar, pago y reserva.
+- [Visite guidée de la Rocinha](https://www.wlfavelatour.com.br/md/visite-favela-rocinha.md): étapes, sécurité, accès, paiement et réservation, en français.
+- [Favela-Tour durch die Rocinha](https://www.wlfavelatour.com.br/md/favela-tour-rocinha.md): Stationen, Sicherheit, Anfahrt, Bezahlung und Reservierung, auf Deutsch.
+- [Tour guidato nella Rocinha](https://www.wlfavelatour.com.br/md/tour-guidato-favela-rocinha.md): tappe, sicurezza, come arrivare, pagamento e prenotazione, in italiano.
 - [Rocinha é perigosa? Como chegar e o que ver](https://www.wlfavelatour.com.br/md/rocinha-e-perigosa.md): aviso oficial, visitas, metrô, lugares e relato de morador.
 - [Is Rocinha safe? How to get there and what to see](https://www.wlfavelatour.com.br/md/is-rocinha-safe.md): official warning, visitor numbers, metro, places and a resident's account.
 - [¿Es peligrosa la Rocinha? Cómo llegar y qué ver](https://www.wlfavelatour.com.br/md/es-peligrosa-la-rocinha.md): aviso oficial, visitas, metro, lugares y relato de un vecino.
@@ -56,12 +95,16 @@ operadoras ou hospedagem.
 
 ## Fatos principais
 
-- Passeio: Tour na Favela — Rocinha, cerca de 2 horas, todos os dias das 09:00 às 17:00.
+- Passeio: Tour na Favela — Rocinha, cerca de 2 horas, todos os dias, com saídas das 09:00 às 15:00.
 - Preço: informado no atendimento pelo WhatsApp; varia conforme o grupo e a data.
-- Ponto de encontro: saída C do metrô São Conrado, Rio de Janeiro - RJ. Início e término no mesmo local.
+- Ponto de encontro: saída C do metrô São Conrado, Rio de Janeiro - RJ. Início e término no mesmo local. O mais recomendado é ir e voltar de Uber; esse transporte é por conta do visitante.
+- Guia: Wallace Oliveira, nascido e criado na Rocinha, registrado no Cadastur, do Ministério do Turismo, com o número 19.708700.21-2.
+- Reserva: grátis, pelo WhatsApp, com 2 dias de antecedência.
+- Público: de 1 a 30 pessoas, a partir de 10 anos; privado ou compartilhado.
 - Incluído: deslocamento de moto táxi, espetáculo de capoeira e visita a uma laje para fotos.
 - Não incluído: bebidas (caipirinha e cerveja) e vídeo de drone, que é opcional e pago à parte.
-- Pagamento: combinado com o guia (metade no início e metade no fim, tudo no início ou tudo no fim), em real, dólar, euro ou cartão de crédito.
+- Pagamento: só no local, antes de o passeio começar, em real, dólar, euro ou cartão de crédito (5% a mais no cartão).
+- Chuva: em dia de muita chuva o passeio é remarcado, sem custo.
 - Idiomas do passeio: português e espanhol; em inglês, mediante agendamento.
 - Empresa de área de serviço: não há endereço público de atendimento.
 - Perfis oficiais: Instagram https://www.instagram.com/wlfavelatour/ e Facebook https://www.facebook.com/people/WL-Favela-Tour/61595082398196/.

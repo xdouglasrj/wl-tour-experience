@@ -15,13 +15,15 @@ por Wallace Oliveira, nascido e criado na Rocinha.
 | Item | Informação |
 | --- | --- |
 | Duração | Aproximadamente 2 horas |
-| Dias e horários | Todos os dias, das 09:00 às 17:00 |
+| Dias e horários | Todos os dias, com saídas das 09:00 às 15:00 |
 | Preço | Informado no atendimento pelo WhatsApp; varia conforme o grupo e a data |
 | Formato | Privado ou compartilhado |
-| Ponto de encontro | Saída C do metrô São Conrado — início e término no mesmo local |
+| Ponto de encontro | Saída C do metrô São Conrado, início e término no mesmo local. O mais recomendado é ir e voltar de Uber |
 | Áreas | Rocinha, Vidigal e trilha do Morro Dois Irmãos |
 | Idiomas | Português e espanhol; em inglês, mediante agendamento |
-| Pagamento | Combinado com o guia: metade no início e metade no fim, tudo no início ou tudo no fim. Real, dólar, euro ou cartão de crédito |
+| Guia | Wallace Oliveira, registrado no Cadastur com o número 19.708700.21-2 |
+| Reserva | Grátis, pelo WhatsApp, com 2 dias de antecedência |
+| Pagamento | Só no local, antes de o passeio começar. Real, dólar, euro ou cartão de crédito (5% a mais no cartão) |
 
 **Incluído:** deslocamento de moto táxi, espetáculo de capoeira e visita a uma
 laje para fotos.
@@ -30,8 +32,7 @@ laje para fotos.
 opcional e pago à parte.
 
 **Chuva:** em dia de muita chuva o passeio é remarcado para o próximo dia de tempo
-estável, porque andar de moto na chuva é perigoso e o drone não voa. Como nada é
-cobrado antes de o passeio começar, não há o que devolver.
+estável, porque andar de moto na chuva é perigoso e o drone não voa. Como o pagamento é só no local, no dia, não há o que devolver.
 
 **Idade:** a idade mínima é 10 anos, porque a subida é de moto táxi e a lei de
 trânsito não permite levar criança mais nova na moto. Dos 10 aos 17 anos, só com
@@ -44,8 +45,19 @@ Subida até o topo, vista panorâmica, capoeira, laje com vista, registro aéreo
 
 ## Como reservar
 
-A reserva é confirmada por conversa no WhatsApp +55 21 99555-0707, todos os dias
-das 07:00 às 21:00. O tempo habitual de resposta é de 5 a 10 minutos.
+Mande uma mensagem no WhatsApp +55 21 99555-0707 com seis dados: data, horário de
+saída (das 09:00 às 15:00), número de pessoas, idioma, formato (privado ou
+compartilhado) e se quer o vídeo de drone. O atendimento é todos os dias, das 07:00
+às 21:00, com resposta em 5 a 10 minutos. A reserva vale depois da confirmação pelo
+WhatsApp.
+
+## O que dizem os visitantes
+
+- “Todo muy seguro, muy bonito y recomendado.” Visitante do Peru, em vídeo, sobre a subida de moto.
+- “Muy bueno, increíble. Wallace es una máquina.” Visitante da Espanha, em vídeo, na laje.
+- “a experiência com vc foi sem dúvida a melhor de toda a viagem” Miguel, no Instagram.
+- “Foi top ir na Rocinha. Primeira vez, andando de moto, vc me deu muita segurança.” Visitante, em mensagem.
+- “Merci beaucoup Wallace ! Tu as été professionnel.” Fredo, no WhatsApp.
 
 ## Blog
 
@@ -57,6 +69,9 @@ das 07:00 às 21:00. O tempo habitual de resposta é de 5 a 10 minutos.
 - [Como funciona o passeio](/md/passeio-na-rocinha.md)
 - [English](/md/en.md)
 - [Español](/md/es.md)
+- [Français](/md/visite-favela-rocinha.md)
+- [Deutsch](/md/favela-tour-rocinha.md)
+- [Italiano](/md/tour-guidato-favela-rocinha.md)
 - [Sobre](/md/about.md)
 - [Contato](/md/contact.md)
 - [Privacidade](/md/privacy.md)
