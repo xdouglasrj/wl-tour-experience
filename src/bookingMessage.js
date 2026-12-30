@@ -10,7 +10,7 @@ export const bookingTexts = {
     spokenOptions: [
       "português",
       "espanhol",
-      "inglês (com agendamento)",
+      "inglês",
     ],
     spokenDefault: 0,
     formatOptions: ["compartilhado", "privado"],
@@ -18,7 +18,7 @@ export const bookingTexts = {
     submit: "Montar minha reserva no WhatsApp",
     notes: [
       "Reservar é grátis. Você paga só no local, antes de o passeio começar.",
-      "Avise com 2 dias de antecedência, se puder.",
+      "Avise com 2 dias de antecedência, se puder. O passeio em inglês é só com agendamento.",
       "Idade mínima: 10 anos. Dos 10 aos 17, com um responsável.",
       "A reserva vale depois que a WL Favela Tour confirmar na conversa.",
     ],
@@ -34,7 +34,7 @@ export const bookingTexts = {
     spokenOptions: [
       "Portuguese",
       "Spanish",
-      "English (by prior arrangement)",
+      "English",
     ],
     spokenDefault: 2,
     formatOptions: ["shared", "private"],
@@ -42,7 +42,7 @@ export const bookingTexts = {
     submit: "Build my booking on WhatsApp",
     notes: [
       "Booking is free. You pay only on site, before the tour starts.",
-      "Let us know 2 days in advance, if you can.",
+      "Let us know 2 days in advance, if you can. Tours in English need to be booked ahead.",
       "Minimum age: 10. Ages 10 to 17 with a guardian.",
       "The booking is valid once WL Favela Tour confirms it in the chat.",
     ],
@@ -58,7 +58,7 @@ export const bookingTexts = {
     spokenOptions: [
       "portugués",
       "español",
-      "inglés (con reserva previa)",
+      "inglés",
     ],
     spokenDefault: 1,
     formatOptions: ["compartido", "privado"],
@@ -66,7 +66,7 @@ export const bookingTexts = {
     submit: "Armar mi reserva en WhatsApp",
     notes: [
       "Reservar es gratis. Pagas solo en el lugar, antes de que empiece el tour.",
-      "Avisa con 2 días de anticipación, si puedes.",
+      "Avisa con 2 días de anticipación, si puedes. El tour en inglés es solo con reserva previa.",
       "Edad mínima: 10 años. De 10 a 17, con un responsable.",
       "La reserva vale cuando WL Favela Tour la confirma en la conversación.",
     ],

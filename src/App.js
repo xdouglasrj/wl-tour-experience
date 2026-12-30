@@ -692,7 +692,7 @@ const localized = {
       },
       {
         q: "What is the best way to get there?",
-        a: "By Uber, with São Conrado metro station, Exit C, as your destination. If you are near a station, you can also take metro Line 4. We recommend an Uber for the way back too. This transport is not included in the price.",
+        a: "By Uber, with São Conrado metro station, Exit C, as your destination. If you are near a station, you can also take metro Line 4. We recommend an Uber for the way back too. This transport is not included, it is up to you.",
       },
       {
         q: "Is it safe to visit Rocinha with a guide?",
@@ -1700,7 +1700,9 @@ function App({ initialLanguage = "pt", postId, articleHtml }) {
         )}
         <BlogList language={language} currentId={post?.id} />
       </main>
-      <MediaPopup media={activeMedia} onClose={closeMedia} labels={l.mediaPopup} />
+      {activeMedia && (
+        <MediaPopup media={activeMedia} onClose={closeMedia} labels={l.mediaPopup} />
+      )}
       <footer className="footer">
         <a className="brand" href="#top" data-testid="footer-brand">
           <span className="brand-mark">WL</span>

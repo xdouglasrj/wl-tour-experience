@@ -50,7 +50,7 @@ const exemplos = {
       "Date: January 12, 2027",
       "Start time: 10:00",
       "People: 2",
-      "Language: English (by prior arrangement)",
+      "Language: English",
       "Format: shared",
       "Drone video: no",
     ].join("\n"),

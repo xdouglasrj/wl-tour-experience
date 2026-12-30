@@ -17,6 +17,7 @@ function removeTags(html) {
   return html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
              .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
              .replace(/<[^>]*>/gi, '')
+             .replace(/&#x27;/g, "'")
              .replace(/\s+/g, ' ')
              .trim();
 }
