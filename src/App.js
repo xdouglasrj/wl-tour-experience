@@ -5,10 +5,12 @@ import {
   ChevronRight,
   Instagram,
   Menu,
+  Play,
   X,
 } from "lucide-react";
 import "./App.css";
 import { alignOnArrival, Article, BlogList, blogTexts, formatPostDate } from "./Blog";
+import BookingForm from "./BookingForm";
 import posts from "./blog/posts.json";
 import { detectLanguage, languageUrl, saveLanguage } from "./language";
 import { pages } from "./seo";
@@ -19,8 +21,9 @@ const mediaFiles = {
   records: "/img/8.jpeg",
   pilots: "/img/video%206.mp4",
   aerial: "/img/video%202.mp4",
-  rideToTop: "/img/video%207.mp4",
+  meetingBikes: "/img/motos-ponto.jpg",
   routeAerial: "/img/video%209.mp4",
+  droneRocinha: "/img/drone-rocinha.mp4",
   trailVideo10: "/img/video%2010.mp4",
   trailVideo12: "/img/video%2012.mp4",
   trailVideo11: "/img/video%2011.mp4",
@@ -29,20 +32,19 @@ const mediaFiles = {
   trailPhoto14: "/img/14.jpeg",
 
   panoramic: "/img/11.jpeg",
+  lookoutGroup: "/img/mirante-grupo.mp4",
+  lookoutPhoto: "/img/mirante-foto.jpg",
   capoeiraVideo19: "/img/video%2019.mp4",
-  capoeiraVideo20: "/img/video%2020.mp4",
   capoeiraVideo21: "/img/video%2021.mp4",
+  rooftopVisitors: "/img/laje-visitantes.jpg",
   lajeView: "/img/9.jpeg",
+  rooftopCouple: "/img/laje-casal.mp4",
   graffiti6: "/img/6.jpeg",
-  graffiti15: "/img/15.jpeg",
   graffiti16: "/img/16.jpeg",
   futebolVideo14: "/img/video%2014.mp4",
   futebolVideo15: "/img/video%2015.mp4",
-  futebolPhoto20: "/img/20.jpeg",
   curvaVideo17: "/img/video%2017.mp4",
-  curvaVideo18: "/img/video%2018.mp4",
   ruaVideo16: "/img/video%2016.mp4",
-  ruaVideo8: "/img/video%208.mp4",
   ruaPhoto17: "/img/17.jpeg",
   ruaPhoto18: "/img/18.jpeg",
   ruaPhoto19: "/img/19.jpeg",
@@ -52,7 +54,6 @@ const C = {
   whatsapp: "https://wa.me/5521995550707",
   instagram: "https://www.instagram.com/wlfavelatour/",
   facebook: "https://www.facebook.com/people/WL-Favela-Tour/61595082398196/",
-  phone: "tel:+5521995550707",
 };
 const revealDelays = ["60ms", "80ms", "90ms", "120ms", "180ms", "270ms"];
 const images = {
@@ -67,23 +68,41 @@ const benefitMedia = [
 ];
 
 const routeMedia = {
-  0: { type: "video", src: mediaFiles.rideToTop },
-  1: { type: "image", src: mediaFiles.panoramic },
+  0: { type: "image", src: mediaFiles.meetingBikes },
+  1: {
+    type: "gallery",
+    items: [
+      { type: "image", src: mediaFiles.panoramic },
+      { type: "video", src: mediaFiles.lookoutGroup },
+      { type: "image", src: mediaFiles.lookoutPhoto },
+    ],
+  },
   2: {
     type: "gallery",
     items: [
       { type: "video", src: mediaFiles.capoeiraVideo19 },
-      { type: "video", src: mediaFiles.capoeiraVideo20 },
       { type: "video", src: mediaFiles.capoeiraVideo21 },
     ],
   },
-  3: { type: "image", src: mediaFiles.lajeView },
-  4: { type: "video", src: mediaFiles.routeAerial },
+  3: {
+    type: "gallery",
+    items: [
+      { type: "image", src: mediaFiles.rooftopVisitors },
+      { type: "image", src: mediaFiles.lajeView },
+      { type: "video", src: mediaFiles.rooftopCouple },
+    ],
+  },
+  4: {
+    type: "gallery",
+    items: [
+      { type: "video", src: mediaFiles.droneRocinha },
+      { type: "video", src: mediaFiles.routeAerial },
+    ],
+  },
   5: {
     type: "gallery",
     items: [
       { type: "image", src: mediaFiles.graffiti6 },
-      { type: "image", src: mediaFiles.graffiti15 },
       { type: "image", src: mediaFiles.graffiti16 },
     ],
   },
@@ -92,21 +111,13 @@ const routeMedia = {
     items: [
       { type: "video", src: mediaFiles.futebolVideo14 },
       { type: "video", src: mediaFiles.futebolVideo15 },
-      { type: "image", src: mediaFiles.futebolPhoto20 },
     ],
   },
-  7: {
-    type: "gallery",
-    items: [
-      { type: "video", src: mediaFiles.curvaVideo17 },
-      { type: "video", src: mediaFiles.curvaVideo18 },
-    ],
-  },
+  7: { type: "video", src: mediaFiles.curvaVideo17 },
   8: {
     type: "gallery",
     items: [
       { type: "video", src: mediaFiles.ruaVideo16 },
-      { type: "video", src: mediaFiles.ruaVideo8 },
       { type: "image", src: mediaFiles.ruaPhoto17 },
       { type: "image", src: mediaFiles.ruaPhoto18 },
       { type: "image", src: mediaFiles.ruaPhoto19 },
@@ -126,22 +137,108 @@ const trailGallery = {
   ],
 };
 
+const voiceTestimonials = [
+  {
+    video: "/img/depoimento-peru.mp4",
+    poster: "/img/depoimento-peru.jpg",
+    lang: "es",
+    quote: "“Todo muy seguro, muy bonito y recomendado.”",
+    translation: {
+      pt: "Tudo muito seguro, muito bonito e recomendado.",
+      en: "Everything very safe, very beautiful and recommended.",
+      es: "",
+    },
+    author: {
+      pt: "Visitante do Peru, sobre a subida de moto",
+      en: "Visitor from Peru, about the motorcycle ride",
+      es: "Visitante de Perú, sobre la subida en moto",
+    },
+  },
+  {
+    video: "/img/depoimento-espanha.mp4",
+    poster: "/img/depoimento-espanha.jpg",
+    lang: "es",
+    quote: "“Muy bueno, increíble. Wallace es una máquina.”",
+    translation: {
+      pt: "Muito bom, incrível. O Wallace é uma máquina.",
+      en: "Very good, incredible. Wallace is a machine.",
+      es: "",
+    },
+    author: {
+      pt: "Visitante da Espanha, na laje",
+      en: "Visitor from Spain, on the rooftop",
+      es: "Visitante de España, en la azotea",
+    },
+  },
+];
+
 const testimonials = [
   {
     src: "/img/depoimento%2001.jpeg",
     instagram: "@miguelfreitasjj",
     profile: "https://www.instagram.com/miguelfreitasjj/",
+    lang: "pt-BR",
+    quote:
+      "“Obrigado vc amigo por tudo ❤️ a experiência com vc foi sem dúvida a melhor de toda a viagem”",
+    translation: {
+      pt: "",
+      en: "Thank you for everything, my friend ❤️ the experience with you was without a doubt the best of the whole trip",
+      es: "Gracias por todo, amigo ❤️ la experiencia contigo fue sin duda la mejor de todo el viaje",
+    },
+    author: {
+      pt: "Miguel, no Instagram",
+      en: "Miguel, on Instagram",
+      es: "Miguel, en Instagram",
+    },
   },
   {
     src: "/img/depoimento%2002.jpeg",
     instagram: "@hamzasosa",
     profile: "https://www.instagram.com/hamzasosa/",
+    lang: "es",
+    quote: "“Obrigado por el tour 💯”",
+    translation: {
+      pt: "Obrigado pelo passeio 💯",
+      en: "Thanks for the tour 💯",
+      es: "",
+    },
+    author: {
+      pt: "Hamza, no Instagram",
+      en: "Hamza, on Instagram",
+      es: "Hamza, en Instagram",
+    },
   },
   {
     src: "/img/depoimento%2003.jpeg",
+    lang: "pt-BR",
+    quote:
+      "“Foi top ir na Rocinha. Primeira vez, andando de moto, vc me deu muita segurança. Adoreiiii!!!”",
+    translation: {
+      pt: "",
+      en: "It was great to go to Rocinha. My first time on a motorcycle, and you made me feel very safe. I loved it!!!",
+      es: "Fue genial ir a la Rocinha. Primera vez en moto y me diste mucha seguridad. ¡¡¡Me encantó!!!",
+    },
+    author: {
+      pt: "Visitante, por mensagem",
+      en: "Visitor, by message",
+      es: "Visitante, por mensaje",
+    },
   },
   {
     src: "/img/depoimento%2004.jpeg",
+    lang: "fr",
+    quote:
+      "“Merci beaucoup Wallace ! Tu as été professionnel et je ne manquerai de te recommander à des personnes que je connais ! Merci encore d'avoir réalisé mon rêve !”",
+    translation: {
+      pt: "Muito obrigado, Wallace! Você foi profissional e vou te recomendar às pessoas que conheço! Obrigado de novo por ter realizado o meu sonho!",
+      en: "Thank you very much, Wallace! You were professional and I will recommend you to people I know! Thank you again for making my dream come true!",
+      es: "¡Muchas gracias, Wallace! ¡Fuiste profesional y te voy a recomendar a la gente que conozco! ¡Gracias otra vez por haber cumplido mi sueño!",
+    },
+    author: {
+      pt: "Fredo, no WhatsApp",
+      en: "Fredo, on WhatsApp",
+      es: "Fredo, por WhatsApp",
+    },
   },
 ];
 const copy = {
@@ -153,7 +250,7 @@ const copy = {
     heroBody:
       "Conheça a Rocinha por uma perspectiva diferente. Viva uma experiência guiada com moto, cultura local, histórias, vistas incríveis do Rio e registros para guardar essa viagem para sempre.",
     primary: "Quero viver essa experiência",
-    call: "Ligar agora",
+    ask: "Tirar uma dúvida antes",
     explore: "Explorar o roteiro",
     manifest: "Conheça o Rio por dentro.\nViva a cidade de perto.",
     intro:
@@ -176,7 +273,8 @@ const copy = {
     followBody:
       "Quer ver mais experiências, bastidores e registros dos nossos passeios?",
     final: "Pronto para viver\nessa experiência?",
-    finalBody: "Fale com a WL Favela Tour para consultar datas e disponibilidade.",
+    finalBody:
+      "Escolha a data e mande tudo em uma mensagem só. A resposta vem pelo WhatsApp, todos os dias, das 7h às 21h.",
   },
   en: {
     nav: ["Home", "Experience", "Itinerary", "More tours", "Instagram"],
@@ -186,7 +284,7 @@ const copy = {
     heroBody:
       "Discover Rocinha from a different perspective. Enjoy a guided motorcycle experience with local culture, stories, incredible views and memories to take home.",
     primary: "I want this experience",
-    call: "Call now",
+    ask: "Ask a question first",
     explore: "Explore the itinerary",
     manifest: "See Rio from the inside.\nExperience the city up close.",
     intro:
@@ -209,7 +307,8 @@ const copy = {
     followBody:
       "Want to see more experiences, behind-the-scenes moments and photos from our tours?",
     final: "Ready to live\nthis experience?",
-    finalBody: "Contact WL Favela Tour to check dates and availability.",
+    finalBody:
+      "Pick a date and send everything in a single message. We reply on WhatsApp every day, from 7:00 to 21:00, Rio time.",
   },
   es: {
     nav: ["Inicio", "Experiencia", "Itinerario", "Más paseos", "Instagram"],
@@ -219,7 +318,7 @@ const copy = {
     heroBody:
       "Conoce Rocinha desde otra perspectiva. Vive una experiencia guiada en moto con cultura local, historias, vistas increíbles y recuerdos para llevar contigo.",
     primary: "Quiero vivir esta experiencia",
-    call: "Llamar ahora",
+    ask: "Hacer una pregunta antes",
     explore: "Explorar el itinerario",
     manifest: "Conoce Río desde dentro.\nVive la ciudad de cerca.",
     intro:
@@ -242,7 +341,8 @@ const copy = {
     followBody:
       "¿Quieres ver más experiencias, momentos detrás de escena y fotos de nuestros paseos?",
     final: "¿Listo para vivir\nesta experiencia?",
-    finalBody: "Habla con WL Favela Tour para consultar fechas y disponibilidad.",
+    finalBody:
+      "Elige la fecha y envía todo en un solo mensaje. Respondemos por WhatsApp todos los días, de 7:00 a 21:00, hora de Río.",
   },
 };
 const route = [
@@ -309,10 +409,14 @@ const benefits = [
   ],
 ];
 const gallery = [
-  "/img/13.jpeg",
+  "/img/laje-visitantes.jpg",
   "/img/11.jpeg",
+  "/img/mirante-foto.jpg",
   "/img/3.jpeg",
+  "/img/casal-visitantes.jpg",
   "/img/9.jpeg",
+  "/img/parede-assinaturas.jpg",
+  "/img/13.jpeg",
 ];
 const localized = {
   pt: {
@@ -345,6 +449,7 @@ const localized = {
     menuLabel: "Abrir menu",
     openMediaLabel: "Abrir mídia",
     openGalleryLabel: "Abrir galeria",
+    watchVideoLabel: "Ver vídeo",
     mediaPopup: {
       view: "Visualização de",
       close: "Fechar mídia",
@@ -362,10 +467,14 @@ const localized = {
       "Lancha",
     ],
     gallery: [
-      "Passeio turístico na Rocinha com vista para a comunidade e montanhas",
-      "Graffiti colorido nas vielas da Rocinha",
-      "Trilha guiada pela Rocinha com grupo de turistas",
-      "Vista do Rio de Janeiro a partir de um mirante na Rocinha",
+      "Wallace com três visitantes numa laje da Rocinha, com o Morro Dois Irmãos ao fundo",
+      "Casas da Rocinha subindo o morro, com o Corcovado ao fundo",
+      "Visitantes fotografando a vista do mar num mirante",
+      "Grupo numa laje da Rocinha, com a Pedra da Gávea ao fundo",
+      "Wallace com dois visitantes de camisa do Brasil na entrada do metrô",
+      "Visitante numa moto pintada com a bandeira do Brasil, numa laje da Rocinha",
+      "Visitante assinando uma parede amarela cheia de nomes de turistas",
+      "Lagoa, Ipanema e Pão de Açúcar vistos do alto do Morro Dois Irmãos ao amanhecer",
     ],
     labels: {
       experience: "EXPERIÊNCIA",
@@ -393,7 +502,7 @@ const localized = {
       },
       {
         q: "Em quais dias e horários o passeio acontece?",
-        a: "Todos os dias, das 09:00 às 17:00.",
+        a: "Todos os dias, com saídas das 09:00 às 15:00. O último passeio termina às 17:00.",
       },
       {
         q: "O que está incluído?",
@@ -401,7 +510,7 @@ const localized = {
       },
       {
         q: "O que não está incluído?",
-        a: "Bebidas, como caipirinha e cerveja.",
+        a: "Bebidas, como caipirinha e cerveja, e o transporte até o ponto de encontro.",
       },
       {
         q: "O passeio é privado ou compartilhado?",
@@ -409,7 +518,7 @@ const localized = {
       },
       {
         q: "Quem conduz o passeio?",
-        a: "Wallace Oliveira, nascido e criado na Rocinha.",
+        a: "Wallace Oliveira, nascido e criado na Rocinha. Wallace é guia de turismo registrado no Cadastur, do Ministério do Turismo, com o número 19.708700.21-2.",
       },
       {
         q: "Em quais idiomas o passeio é conduzido?",
@@ -417,11 +526,11 @@ const localized = {
       },
       {
         q: "Como funciona o pagamento?",
-        a: "O pagamento é combinado com o guia: pode ser metade no início e metade no fim, tudo no início ou tudo no fim.",
+        a: "Você paga só no local, antes de o passeio começar. Reservar é grátis e nada é cobrado adiantado.",
       },
       {
         q: "Quais formas de pagamento são aceitas?",
-        a: "Real, dólar, euro e cartão de crédito.",
+        a: "Real, dólar, euro e cartão de crédito. No cartão há 5% a mais, que é a taxa da maquininha.",
       },
       {
         q: "Quem pode participar?",
@@ -429,7 +538,19 @@ const localized = {
       },
       {
         q: "E se chover?",
-        a: "Em dia de muita chuva o passeio é remarcado para o próximo dia de tempo estável: andar de moto na chuva é perigoso e o drone não voa. Como nada é cobrado antes de o passeio começar, não há o que devolver. Se você não puder esperar a nova data, é só desmarcar, sem custo.",
+        a: "Em dia de muita chuva o passeio é remarcado para o próximo dia de tempo estável: andar de moto na chuva é perigoso e o drone não voa. Como o pagamento é só no local, no dia, não há o que devolver. Se você não puder esperar a nova data, é só desmarcar, sem custo.",
+      },
+      {
+        q: "Como faço para reservar?",
+        a: "Mande uma mensagem no WhatsApp +55 21 99555-0707 com a data, o horário, o número de pessoas, o idioma, o formato (privado ou compartilhado) e se quer o vídeo de drone. O formulário no fim desta página monta essa mensagem para você. A reserva vale depois da confirmação na conversa.",
+      },
+      {
+        q: "Qual é a melhor forma de chegar?",
+        a: "De Uber, com destino à estação São Conrado do metrô, Saída C. Quem está perto de uma estação também pode ir de metrô, pela linha 4. Para voltar, o mais recomendado também é o Uber. Esse transporte é por sua conta.",
+      },
+      {
+        q: "É seguro visitar a Rocinha com guia?",
+        a: "No passeio da WL Favela Tour, um guia acompanha o grupo do início ao fim, e o encontro é na saída do metrô, então você já entra na comunidade acompanhado. Wallace nasceu e foi criado na Rocinha e fez cursos de primeiros socorros e de direção defensiva. Como em qualquer lugar do Rio, ninguém pode garantir risco zero.",
       },
     ],
   },
@@ -463,6 +584,7 @@ const localized = {
     menuLabel: "Open menu",
     openMediaLabel: "Open media",
     openGalleryLabel: "Open gallery",
+    watchVideoLabel: "Watch video",
     mediaPopup: {
       view: "Viewing",
       close: "Close media",
@@ -480,10 +602,14 @@ const localized = {
       "Speedboat",
     ],
     gallery: [
-      "Guided tour of Rocinha with a view of the community and the mountains",
-      "Colorful graffiti in the alleys of Rocinha",
-      "Guided walk through Rocinha with a group of tourists",
-      "View of Rio de Janeiro from a lookout in Rocinha",
+      "Wallace with three visitors on a rooftop in Rocinha, with the Dois Irmãos hill behind them",
+      "Houses of Rocinha climbing the hill, with Corcovado in the background",
+      "Visitors taking photos of the sea view from a lookout",
+      "Group on a rooftop in Rocinha, with Pedra da Gávea in the background",
+      "Wallace with two visitors in Brazil shirts at the metro entrance",
+      "Visitor on a motorcycle painted with the Brazilian flag, on a rooftop in Rocinha",
+      "Visitor signing a yellow wall covered with tourists' names",
+      "Lagoa, Ipanema and Sugarloaf seen from the top of the Dois Irmãos hill at dawn",
     ],
     labels: {
       experience: "EXPERIENCE",
@@ -522,7 +648,7 @@ const localized = {
       },
       {
         q: "Which days and times does the tour run?",
-        a: "Every day, from 9:00 to 17:00.",
+        a: "Every day, with departures from 9:00 to 15:00. The last tour ends at 17:00.",
       },
       {
         q: "What is included?",
@@ -530,7 +656,7 @@ const localized = {
       },
       {
         q: "What is not included?",
-        a: "Drinks, such as caipirinha and beer.",
+        a: "Drinks, such as caipirinha and beer, and transport to the meeting point.",
       },
       {
         q: "Is the tour private or shared?",
@@ -538,7 +664,7 @@ const localized = {
       },
       {
         q: "Who guides the tour?",
-        a: "Wallace Oliveira, born and raised in Rocinha.",
+        a: "Wallace Oliveira, born and raised in Rocinha. Wallace is a registered tour guide in Cadastur, Brazil's Ministry of Tourism registry, number 19.708700.21-2.",
       },
       {
         q: "Which languages is the tour guided in?",
@@ -546,11 +672,11 @@ const localized = {
       },
       {
         q: "How does payment work?",
-        a: "Payment is arranged with your guide: half at the start and half at the end, all at the start, or all at the end.",
+        a: "You pay only on site, before the tour starts. Booking is free and nothing is charged in advance.",
       },
       {
         q: "Which payment methods are accepted?",
-        a: "Brazilian real, US dollar, euro and credit card.",
+        a: "Brazilian real, US dollar, euro and credit card. Card payments cost 5% extra, which is the card machine fee.",
       },
       {
         q: "Who can join the tour?",
@@ -558,7 +684,19 @@ const localized = {
       },
       {
         q: "What happens if it rains?",
-        a: "On a very rainy day the tour is rescheduled to the next day with stable weather: riding a motorcycle in the rain is dangerous and the drone cannot fly. Since nothing is charged before the tour starts, there is nothing to refund. If you cannot wait for the new date, just cancel, at no cost.",
+        a: "On a very rainy day the tour is rescheduled to the next day with stable weather: riding a motorcycle in the rain is dangerous and the drone cannot fly. You only pay on site, on the day, so there is nothing to refund. If you cannot wait for the new date, just cancel, at no cost.",
+      },
+      {
+        q: "How do I book?",
+        a: "Send a WhatsApp message to +55 21 99555-0707 with the date, the start time, the number of people, the language, the format (private or shared) and whether you want the drone video. The form at the end of this page builds that message for you. The booking is valid once it is confirmed in the chat.",
+      },
+      {
+        q: "What is the best way to get there?",
+        a: "By Uber, with São Conrado metro station, Exit C, as your destination. If you are near a station, you can also take metro Line 4. We recommend an Uber for the way back too. This transport is not included in the price.",
+      },
+      {
+        q: "Is it safe to visit Rocinha with a guide?",
+        a: "On the WL Favela Tour a guide stays with the group from start to finish, and you meet at the metro exit, so you enter the community already accompanied. Wallace was born and raised in Rocinha and has taken first aid and defensive driving courses. As anywhere in Rio, nobody can guarantee zero risk.",
       },
     ],
   },
@@ -592,6 +730,7 @@ const localized = {
     menuLabel: "Abrir menú",
     openMediaLabel: "Abrir contenido",
     openGalleryLabel: "Abrir galería",
+    watchVideoLabel: "Ver video",
     mediaPopup: {
       view: "Vista de",
       close: "Cerrar contenido",
@@ -609,10 +748,14 @@ const localized = {
       "Lancha",
     ],
     gallery: [
-      "Paseo guiado por la Rocinha con vista a la comunidad y las montañas",
-      "Graffiti colorido en los callejones de la Rocinha",
-      "Caminata guiada por la Rocinha con un grupo de turistas",
-      "Vista de Río de Janeiro desde un mirador en la Rocinha",
+      "Wallace con tres visitantes en una azotea de la Rocinha, con el Morro Dois Irmãos al fondo",
+      "Casas de la Rocinha subiendo el morro, con el Corcovado al fondo",
+      "Visitantes fotografiando la vista del mar en un mirador",
+      "Grupo en una azotea de la Rocinha, con la Pedra da Gávea al fondo",
+      "Wallace con dos visitantes con camiseta de Brasil en la entrada del metro",
+      "Visitante en una moto pintada con la bandera de Brasil, en una azotea de la Rocinha",
+      "Visitante firmando una pared amarilla llena de nombres de turistas",
+      "Lagoa, Ipanema y Pan de Azúcar vistos desde lo alto del Morro Dois Irmãos al amanecer",
     ],
     labels: {
       experience: "EXPERIENCIA",
@@ -657,7 +800,7 @@ const localized = {
       },
       {
         q: "¿Qué días y horarios funciona el paseo?",
-        a: "Todos los días, de 09:00 a 17:00.",
+        a: "Todos los días, con salidas de 09:00 a 15:00. El último tour termina a las 17:00.",
       },
       {
         q: "¿Qué incluye?",
@@ -665,7 +808,7 @@ const localized = {
       },
       {
         q: "¿Qué no incluye?",
-        a: "Bebidas, como caipiriña y cerveza.",
+        a: "Bebidas, como caipiriña y cerveza, ni el transporte hasta el punto de encuentro.",
       },
       {
         q: "¿El paseo es privado o compartido?",
@@ -673,7 +816,7 @@ const localized = {
       },
       {
         q: "¿Quién guía el paseo?",
-        a: "Wallace Oliveira, nacido y criado en la Rocinha.",
+        a: "Wallace Oliveira, nacido y criado en la Rocinha. Wallace es guía de turismo registrado en el Cadastur, del Ministerio de Turismo de Brasil, con el número 19.708700.21-2.",
       },
       {
         q: "¿En qué idiomas se guía el paseo?",
@@ -681,11 +824,11 @@ const localized = {
       },
       {
         q: "¿Cómo funciona el pago?",
-        a: "El pago se acuerda con el guía: la mitad al inicio y la mitad al final, todo al inicio o todo al final.",
+        a: "Pagas solo en el lugar, antes de que empiece el tour. Reservar es gratis y no se cobra nada por adelantado.",
       },
       {
         q: "¿Qué formas de pago se aceptan?",
-        a: "Real, dólar, euro y tarjeta de crédito.",
+        a: "Real, dólar, euro y tarjeta de crédito. Con tarjeta hay un 5% más, que es la comisión de la terminal.",
       },
       {
         q: "¿Quién puede participar?",
@@ -693,7 +836,19 @@ const localized = {
       },
       {
         q: "¿Y si llueve?",
-        a: "En día de mucha lluvia el paseo se reprograma para el próximo día de tiempo estable: andar en moto bajo la lluvia es peligroso y el dron no vuela. Como no se cobra nada antes de que el paseo comience, no hay nada que devolver. Si no puedes esperar la nueva fecha, solo cancela, sin costo.",
+        a: "En día de mucha lluvia el paseo se reprograma para el próximo día de tiempo estable: andar en moto bajo la lluvia es peligroso y el dron no vuela. Como se paga solo en el lugar, ese mismo día, no hay nada que devolver. Si no puedes esperar la nueva fecha, solo cancela, sin costo.",
+      },
+      {
+        q: "¿Cómo hago para reservar?",
+        a: "Envía un mensaje por WhatsApp al +55 21 99555-0707 con la fecha, el horario, el número de personas, el idioma, el formato (privado o compartido) y si quieres el video con dron. El formulario al final de esta página arma ese mensaje por ti. La reserva vale cuando se confirma en la conversación.",
+      },
+      {
+        q: "¿Cuál es la mejor forma de llegar?",
+        a: "En Uber, con destino a la estación de metro São Conrado, Salida C. Si estás cerca de una estación, también puedes ir en metro, por la línea 4. Para volver, lo más recomendable también es Uber. Ese transporte corre por tu cuenta.",
+      },
+      {
+        q: "¿Es seguro visitar la Rocinha con guía?",
+        a: "En el tour de WL Favela Tour, un guía acompaña al grupo de principio a fin, y el encuentro es en la salida del metro, así que entras a la comunidad ya acompañado. Wallace nació y se crió en la Rocinha e hizo cursos de primeros auxilios y de manejo defensivo. Como en cualquier lugar de Río, nadie puede garantizar riesgo cero.",
       },
     ],
   },
@@ -864,7 +1019,7 @@ function MediaPopup({ media, onClose, labels }) {
             className="media-popup-content"
             src={currentMedia.src}
             autoPlay
-            muted
+            muted={!currentMedia.sound}
             playsInline
             controls
             onTimeUpdate={handleVideoTime}
@@ -1292,7 +1447,7 @@ function App({ initialLanguage = "pt", postId, articleHtml }) {
               <figure
                 key={src}
                 className={`gallery-item gallery-${i + 1} reveal`}
-                style={{ transitionDelay: revealDelays[i] }}
+                style={{ transitionDelay: revealDelays[i % revealDelays.length] }}
               >
                 <img src={src} alt={l.gallery[i]} loading="lazy" />
               </figure>
@@ -1353,42 +1508,100 @@ function App({ initialLanguage = "pt", postId, articleHtml }) {
             ))}
           </div>
         </section>
-        <section className="social-proof section-pad">
+        <section className="social-proof section-pad" id="depoimentos">
           <div className="social-card">
             <div className="section-label">{l.labels.testimonials}</div>
             <h2 className="display-title">{t.testimonials}</h2>
-            <div className="testimonial-grid">
-              {testimonials.map((testimonial, index) => (
-                <figure key={index} className="testimonial-item">
+            <div className="voice-grid">
+              {voiceTestimonials.map((voice) => (
+                <article key={voice.video} className="voice-card">
                   <button
                     type="button"
-                    className="testimonial-open"
+                    className="voice-open"
+                    aria-label={`${l.watchVideoLabel}: ${voice.author[language]}`}
                     onClick={(event) =>
                       openMedia(
-                        { type: "image", src: testimonial.src },
-                        `${l.testimonialAlt}${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`,
+                        { type: "video", src: voice.video, sound: true },
+                        voice.author[language],
                         event.currentTarget,
                       )
                     }
                   >
                     <img
-                      src={testimonial.src}
-                      alt={`${l.testimonialAlt}${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`}
+                      src={voice.poster}
+                      alt=""
+                      width={540}
+                      height={960}
                       loading="lazy"
                     />
+                    <span className="voice-play" aria-hidden="true">
+                      <Play size={20} />
+                    </span>
                   </button>
-                  {testimonial.instagram && (
-                    <div className="testimonial-handle">
-                      <a
-                        href={testimonial.profile}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Instagram size={18} />
-                        &nbsp;{testimonial.instagram}
-                      </a>
-                    </div>
+                  <div>
+                    <blockquote className="voice-quote" lang={voice.lang}>
+                      {voice.quote}
+                    </blockquote>
+                    {voice.translation[language] && (
+                      <p className="testimonial-translation">
+                        {voice.translation[language]}
+                      </p>
+                    )}
+                    <cite className="testimonial-author">
+                      {voice.author[language]}
+                    </cite>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="testimonial-grid">
+              {testimonials.map((testimonial, index) => (
+                <figure key={index} className="testimonial-item">
+                  <div className="testimonial-print">
+                    <button
+                      type="button"
+                      className="testimonial-open"
+                      onClick={(event) =>
+                        openMedia(
+                          { type: "image", src: testimonial.src },
+                          `${l.testimonialAlt}${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`,
+                          event.currentTarget,
+                        )
+                      }
+                    >
+                      <img
+                        src={testimonial.src}
+                        alt={`${l.testimonialAlt}${testimonial.instagram ? ` ${testimonial.instagram}` : ""}`}
+                        loading="lazy"
+                      />
+                    </button>
+                    {testimonial.instagram && (
+                      <div className="testimonial-handle">
+                        <a
+                          href={testimonial.profile}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Instagram size={18} />
+                          &nbsp;{testimonial.instagram}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                  <blockquote
+                    className="testimonial-text"
+                    lang={testimonial.lang}
+                  >
+                    {testimonial.quote}
+                  </blockquote>
+                  {testimonial.translation[language] && (
+                    <p className="testimonial-translation">
+                      {testimonial.translation[language]}
+                    </p>
                   )}
+                  <cite className="testimonial-author">
+                    {testimonial.author[language]}
+                  </cite>
                 </figure>
               ))}
             </div>
@@ -1457,21 +1670,20 @@ function App({ initialLanguage = "pt", postId, articleHtml }) {
             ))}
           </h2>
           <p className="lead-copy">{t.finalBody}</p>
+          <BookingForm
+            key={language}
+            language={language}
+            action={C.whatsapp}
+            onSend={() => whatsapp("booking")}
+          />
           <div className="hero-actions">
             <LinkCTA
               href={whatsappLink}
-              testid="final-whatsapp-button"
+              type="ghost"
+              testid="final-question-button"
               onClick={() => whatsapp("final")}
             >
-              {t.primary}
-            </LinkCTA>
-            <LinkCTA
-              href={C.phone}
-              type="ghost"
-              testid="final-phone-button"
-              onClick={() => track("phone_click", "final")}
-            >
-              {t.call}
+              {t.ask}
             </LinkCTA>
           </div>
         </section>
@@ -1533,13 +1745,16 @@ function App({ initialLanguage = "pt", postId, articleHtml }) {
         <div className="footer-note">
           <div className="footer-links">
             <a href={l.labels.tourHref} data-testid="footer-tour-link">{l.labels.tour}</a>
+            <a href="/fr/visite-favela-rocinha" hrefLang="fr" lang="fr">Français</a>
+            <a href="/de/favela-tour-rocinha" hrefLang="de" lang="de">Deutsch</a>
+            <a href="/it/tour-guidato-favela-rocinha" hrefLang="it" lang="it">Italiano</a>
             <a href="/about">{l.labels.about}</a>
             <a href="/contact">{l.labels.contactPage}</a>
             <a href="/privacy">{l.labels.privacy}</a>
           </div>
           {l.footerNote}
           <br />
-          <span>© 2025 WL FAVELA TOUR · RIO DE JANEIRO, BRASIL</span>
+          <span>© WL FAVELA TOUR · RIO DE JANEIRO, BRASIL</span>
           <br />
           <a
             href="https://www.xdouglas.com.br"

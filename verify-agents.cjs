@@ -420,8 +420,8 @@ function checkFaqPage(jsonLd, faqId) {
   if (faq['@type'] !== 'FAQPage') {
     throw new Error('Nó de perguntas não é do tipo FAQPage');
   }
-  if (!faq.mainEntity || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 12) {
-    throw new Error(`FAQPage deve ter exatamente 12 itens em mainEntity (atual: ${faq.mainEntity ? faq.mainEntity.length : 0})`);
+  if (!faq.mainEntity || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 15) {
+    throw new Error(`FAQPage deve ter exatamente 15 itens em mainEntity (atual: ${faq.mainEntity ? faq.mainEntity.length : 0})`);
   }
   for (const item of faq.mainEntity) {
     if (!item.name || !item.acceptedAnswer || !item.acceptedAnswer.text) {
@@ -783,10 +783,15 @@ async function runChecks() {
       "Trilha ao amanhecer",
       "Baile funk",
       "Jet ski",
-      "Passeio turístico na Rocinha com vista para a comunidade e montanhas",
-      "Graffiti colorido nas vielas da Rocinha",
-      "Trilha guiada pela Rocinha com grupo de turistas",
-      "Vista do Rio de Janeiro a partir de um mirante na Rocinha",
+      "Wallace com três visitantes numa laje da Rocinha, com o Morro Dois Irmãos ao fundo",
+      "Casas da Rocinha subindo o morro, com o Corcovado ao fundo",
+      "Visitantes fotografando a vista do mar num mirante",
+      "Grupo numa laje da Rocinha, com a Pedra da Gávea ao fundo",
+      "Wallace com dois visitantes de camisa do Brasil na entrada do metrô",
+      "Visitante numa moto pintada com a bandeira do Brasil, numa laje da Rocinha",
+      "Visitante assinando uma parede amarela cheia de nomes de turistas",
+      "Lagoa, Ipanema e Pão de Açúcar vistos do alto do Morro Dois Irmãos ao amanhecer",
+      "Ver vídeo",
       "Cristo Redentor visto entre as montanhas do Rio de Janeiro",
       "QR Code para seguir a WL Favela Tour no Instagram",
       "Print de depoimento de cliente da WL Favela Tour",
